@@ -1,0 +1,26 @@
+   //1. get the variables, their name, thier location, and their number, and their value.
+   //2. get the rows of the capacity constraint, A.
+   //3. get the rows of the departure constraint.
+   //4. initialize the lagrangian multiplier, lambda, array.
+   //5. reformulate the objective function
+   //   5.1. subtract the AX by the unit vector 1.
+   //   5.2. Multiply each row by the respective lambda entry and sum it all up
+   
+     /*Things i need for optimizing using the Lagrangian Relaxation. 
+     6. there are different kinds of Subgradient search methods. 
+      6.1. Classic Subgradient search
+      6.2. Volume Algorithm
+      6.3. Static Converging Series, 
+      6.4. Dynamic Converging Series,
+      6.5. Bundle dynamic Convergent series
+   create an iteration of the lambda using the formula, {lambda}^k={lambda}^(k-1)+S^k*g^k/||g^k||
+      where 
+         {lambda}^k, k from 0 to N is the sequence of the lagrangian multiplier of the function
+         {lambda}^0 is the starting multiplier
+   7. create a maximization problem for the problem at 5, with respect to lambda. 
+   8. Optimize. 
+   9. Display the stat and analyze the LB, and the time it requires
+      9.1. Comparing it with the LP relaxation results. 
+      9.2. comparing the values among the different methods.
+   */
+ /*
