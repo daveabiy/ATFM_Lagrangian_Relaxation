@@ -20,6 +20,13 @@ SCIP_RETCODE SCIPcreateprobdata(
     SCIP_ProbData** probdata
     );
 
+SCIP_RETCODE GetNGoodandNbad(
+   SCIP* scip,
+   int* nbad,
+   int* ngood,
+   SCIP_PROBDATA** probdata
+
+);
 
 /*get's the ids of the variables found in the slot constraints*/
 int* SCIPconsGetvarids(
@@ -64,6 +71,7 @@ SCIP_Real SCIPgetSubgradients(
    SCIP_Real* solvals
 );
 
+SCIP_RETCODE SCIPclassifyGoodBad(SCIP* scip, SCIP_CONS** conss, int nconss, SCIP_ProbData** probdata);
 
 SCIP_RETCODE SCIPsolveiteration(SCIP* scip,int nSlotConss,SCIP_Real** subgradients, SCIP_Real C, SCIP_Real* stepsize,SCIP_Real** bestsolvals,SCIP_Real* upperbound,int niter);
 

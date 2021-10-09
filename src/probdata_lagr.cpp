@@ -15,6 +15,10 @@ struct SCIP_ProbData
    int                  nSlotConss;                   // number of slot constraints.
    int                  nStartConss;
    SCIP_Real* upperbound;
+   int                  nbadconss;
+   int                  ngoodconss;
+   int*                 badconss;
+   int*                 goodconss;
 
 };
 
@@ -35,6 +39,45 @@ SCIP_ProbData* probdata
 ){
     return probdata->nSlotConss;
  }
+
+SCIP_RETCODE GetNGoodandNbad(
+   SCIP* scip,
+   int* nbad,
+   int* ngood,
+   SCIP_PROBDATA** probdata
+
+){
+   // int nbad=0;
+   // int ngood=0;
+   SCIP_Bool success;
+   SCIP_CONS** conss = SCIPgetConss(scip);
+   for(int r=0; r<SCIPgetNConss(scip); r++)
+   {
+      SCIP_CONS* cons = conss[r];
+      
+      //Now we add the condition(criteria) for separating the good and bad constraints. Let's first try inequality as a bad constraint
+      //first we get the number of good and bad constraints.
+
+      if(SCIPconsGetLhs(scip,cons,&success)==-SCIPinfinity(scip))                        /*<We get the slot constraints based on the inquality*/
+      {     
+         ++(*nbad);
+      }
+
+      else
+      {
+         ++(*ngood);
+      }
+   } 
+   printf("\n%d, %d, %d\n",*nbad, *ngood, SCIPgetNConss(scip));
+   assert(nbad+ngood=SCIPgetNConss(scip));
+   // SCIP_CALL(SCIPallocMemory(scip,probdata));
+   // (*probdata)->nbad = *nbad;
+   // (*probdata)->ngood = *ngood;
+   //* we now store the ids of the constraints classified as good or bad. 
+
+
+   return SCIP_OKAY;
+}
 
 
 /* here we create the probdata, which will be called for storage of values to the data*/
@@ -113,25 +156,25 @@ SCIP_RETCODE SCIPcreateprobdata
          // printf("%s)",SCIPconsGetName(cons));
          ++nSlotConss;  
       }
-      else if(SCIPconsGetLhs(scip,cons,&success)==SCIPinfinity(scip))
-      {
-         for (int i = t; i < nconss; i++)
-         {
-            SCIP_CONS* nextcons = conss[i+1];
-            if (SCIPconsGetLhs(scip,nextcons,&success)==-SCIPinfinity(scip))
-            {
-               printf("oops");
-               SCIPerrorMessage("\n********___Lagrangian Relaxation CAN'T BE USED!____********* \n The problem has mixed it's inequality and equality(bad and good) constraints. Please rearrange with first bad then good\n");
-               SCIPABORT();
-               break;
-            }
+      //* To make sure that there is no misarrangmenets, we make sure that the slot and start constraints are clearly separated*//
+      // else if(SCIPconsGetLhs(scip,cons,&success)==SCIPinfinity(scip))
+      // {
+      //    for (int i = t; i < nconss; i++)
+      //    {
+      //       SCIP_CONS* nextcons = conss[i+1];
+      //       if (SCIPconsGetLhs(scip,nextcons,&success)==-SCIPinfinity(scip))
+      //       {
+      //          printf("oops");
+      //          SCIPerrorMessage("\n********\tLagrangian Relaxation CAN'T BE USED!\t********* \n The problem has mixed it's inequality and equality(bad and good) constraints. Please rearrange with first bad then good\n");
+      //          SCIPABORT();
+      //          break;
+      //       }
             
-         }
-      } 
+      //    }
+      // } 
    }
    SCIP_CALL(SCIPallocMemory(scip,probdata));
    (*probdata)->nSlotConss = nSlotConss;
-   return SCIP_OKAY;
    return SCIP_OKAY;
 }
 
@@ -377,7 +420,7 @@ SCIP_RETCODE SCIPsolveiteration(SCIP* scip,int nSlotConss,SCIP_Real** subgradien
       
    }
    
-   // *stepsize = 2*(SCIPgetSolOrigObj(lagrscip,bestsol)-C)/sqrt(sqsum);
+   *stepsize = 2*(SCIPgetSolOrigObj(lagrscip,bestsol)-C)/sqrt(sqsum);
 
    (*bestsolvals)[nvars+1+niter]=SCIPgetSolOrigObj(lagrscip,bestsol);
    printf("\n upp %f \t,sqsum =%f->%f, \tstpz=%f, \tsolobj= %f, \tbestsol = %f)\n", (*upperbound),sqsum,sqrt(sqsum),*stepsize, (*bestsolvals)[nvars+1+niter], (*bestsolvals)[nvars]);
@@ -390,8 +433,7 @@ SCIP_RETCODE SCIPsolveiteration(SCIP* scip,int nSlotConss,SCIP_Real** subgradien
    SCIP_CALL(SCIPfreeTransform(lagrscip));
    return SCIP_OKAY;
 }
-
-
+              
 /*to get a feasible upperbound*/
 SCIP_RETCODE SCIPgetFeasUpperbound(SCIP* scip, SCIP_Real** solvals, SCIP_Real** upperbound, SCIP_Real* solobj, int niter)
 {

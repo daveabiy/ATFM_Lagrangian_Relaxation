@@ -25,6 +25,7 @@ struct SCIP_VarData
    int                              nVarSlotConss;                 /**<number of slot constraints the variable is occuring in*/  
    SCIP_Real                        varquotient;
    int*                              consids;
+   int*                               varids;
    int                               varid;
 };
 
@@ -87,18 +88,84 @@ int* SCIPvardataGetconsids(
  }
 
 int SCIPvardataGetVarID(
-	SCIP_VARDATA* vardata     /**< variable data */
+        SCIP_VARDATA* vardata     /**< variable data */
 )
  {
     return vardata->varid;
  }
-
  
 /** we add the quotient of each variable, which is equal to: (weight of variable)/(nVarSlotConss)     */
 SCIP_Real SCIPvarGetQuotient(SCIP_VARDATA* vardata)
 {
 
    return vardata->varquotient;
+}
+
+SCIP_RETCODE SCIPvaridentifier(
+   SCIP*                            scip,                          /**< SCIP data structure*/
+   SCIP_VARDATA*                   vardata,                       /**<pointer to the vardata*/
+   SCIP_VAR**                       var,
+   SCIP_VAR**                       varbuffers,
+   int*                           consids,
+   int*                           badconss,
+   int                              nSlotConss
+)
+{
+   // int varindex = SCIPvarGetIndex(*var);                                    /* (2) */
+   // assert(varindex!= NULL);
+   // int nconsvars = 0;
+   // SCIP_Bool valid;
+   // int* varids;
+   // int nVarSlotConss=0;
+
+   // // printf("%s****%d\n",SCIPvarGetName(var),varindex);
+   // for (int r = 0; r < nSlotConss; ++r)
+   // {
+   //    int id = badconss[r];
+   //    SCIP_CONS* cons = SCIPgetConss(scip)[id];
+   //    // printf("%s \t",SCIPconsGetName(cons));
+   //    SCIP_CALL(SCIPgetConsNVars(scip, cons, &nconsvars, &valid)); 
+   //    SCIP_CALL(SCIPgetConsVars(scip, cons, varbuffers, nconsvars, &valid));
+   //    if (!valid){
+   //    abort(); }
+
+   //    for (int j = 0; j < nconsvars; ++j)                                            /* (8) */
+   //    {
+   //       SCIP_VAR* varx = varbuffers[j];
+   //       int varbufindex = SCIPvarGetIndex(varx);
+   //       assert(varbufindex != NULL);
+   //       // printf("%s\t \t%d",SCIPvarGetName(varx),varbufindex);
+         
+         
+   //       /** if var[i] is in cons[c], write conspointer in VarConss and increase nVarConsscounter */
+   //       if (varindex == varbufindex)                                           /* (9) */
+   //       {
+            
+   //          // VarSlotConss[nVarSlotConss] = cons;
+   //          consids[nVarSlotConss]=id;
+   //          nVarSlotConss++;
+   //          // printf(" %s \t,",SCIPconsGetName(cons));
+   //       }
+   //    }
+   // }
+   // SCIP_CALL(SCIPallocBufferArray(scip, &varids, nVarSlotConss));
+   // for(int t=0;t<nVarSlotConss;t++)
+   // {
+   //    varids[t]=consids[t];
+   //    // printf("%d \t",varid[t]);
+   // }
+
+   // // vardata=SCIPvarGetData(var);
+   // SCIP_CALL(SCIPallocBlockMemory(scip , &vardata));     
+   // SCIP_CALL(SCIPduplicateBlockMemoryArray(scip, &(vardata->varids), varids, nVarSlotConss));
+   // vardata->nVarSlotConss = nVarSlotConss;  /**copy nVarConss to VarData */
+   // // // vardata->varquotient = varquotient;
+   // // vardata->varid = varid;
+   // // /**set the variable data to the variable*/
+   // SCIPvarSetData(*var,vardata);  
+   
+   
+   return SCIP_OKAY;
 }
 
 SCIP_RETCODE SCIPvardataCreateLagrangian(
@@ -199,6 +266,7 @@ SCIP_RETCODE SCIPvardataCreateLagrangian(
    SCIPvarSetData(*var,vardata);  
    // SCIPfreeBufferArray(scip,VarSlotConss);
    SCIPfreeBufferArray(scip,&consids);
+   
    // printf("*");
   
    return SCIP_OKAY;
@@ -216,8 +284,8 @@ SCIP_RETCODE SCIPvardataCreateLagrangian(
 SCIP_RETCODE SCIPvarchangeDuals(SCIP* relaxscip,SCIP_VAR*** vars, SCIP_Real* dualmultipliers, SCIP_Real* origobj)
 {
 
-   SCIP_CONS** conss = SCIPgetConss(relaxscip);
-   int nconss = SCIPgetNConss(relaxscip);
+   // SCIP_CONS** conss = SCIPgetConss(relaxscip);
+   // int nconss = SCIPgetNConss(relaxscip);
    SCIP_VARDATA* vardata;
    int nvars = SCIPgetNVars(relaxscip);
 
@@ -240,7 +308,7 @@ SCIP_RETCODE SCIPvarchangeDuals(SCIP* relaxscip,SCIP_VAR*** vars, SCIP_Real* dua
          // printf("%d ",SCIPvardataGetconsids(vardata)[j]);
          int consid = consids[j];
          
-         SCIP_CONS* varcons = conss[consid];
+         // SCIP_CONS* varcons = conss[consid];
          //prinf(" (%s with %f) ",SCIPconsGetName(varcons), dualmultipliers[consid]);
          addonvar += dualmultipliers[consid];
          

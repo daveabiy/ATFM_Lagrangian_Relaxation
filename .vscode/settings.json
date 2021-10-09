@@ -1,0 +1,10 @@
+{
+    "files.associations": {
+        "chrono": "cpp",
+        "random": "cpp",
+        "limits": "cpp",
+        "algorithm": "cpp",
+        "thread": "cpp"
+    },
+    "python.pythonPath": "/home/dawit/miniconda3/bin/python"
+}

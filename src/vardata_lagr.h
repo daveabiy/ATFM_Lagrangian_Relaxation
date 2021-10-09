@@ -23,6 +23,16 @@ SCIP_RETCODE SCIPvardataCreateLagrangian(
 
 );
 
+
+SCIP_RETCODE SCIPvaridentifier(
+   SCIP*                            scip,                          /**< SCIP data structure*/
+   SCIP_VARDATA*                   vardata,                       /**<pointer to the vardata*/
+   SCIP_VAR**                       var,
+   SCIP_VAR**                       varbuffers,
+   int*                           consids,
+   int*                           badconss,
+   int                              nSlotConss
+);
 /** gets the slot conss the var is occuring*/
 SCIP_CONS** SCIPvardataGetSlotConss(
 	SCIP_VARDATA* vardata     /**< variable data */
