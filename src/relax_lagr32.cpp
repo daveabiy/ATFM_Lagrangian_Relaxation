@@ -225,7 +225,7 @@ SCIP_DECL_RELAXINIT(relaxInitlagr)
    for(int k =  0; k < niters; ++k)
    {  
       
-      // stepsize = 10*(1/(0.5*(k+1)));
+      stepsize = 10*(1/(0.5*(k+1)));
       // printf("%f\n\n",stepsize);
       sumofaddonvars = 0;       
       SCIP_CALL(SCIPfreeTransform(relaxscip));
@@ -239,9 +239,7 @@ SCIP_DECL_RELAXINIT(relaxInitlagr)
       // printf("*****************************upperbound*********************---> %f",SCIPgetUpperbound(relaxscip));
       // SCIP_CALL(SCIPprintOrigProblem(relaxscip, file, "lp", FALSE));
       
-      SCIPsolveiteration(relaxscip,nSlotConss,&subgradients,2,&stepsize,&bestsolvals,&upperbound, k);
-      //prinf("\t\t\t\t%fUpperbound \n",upperbound);
-           
+      SCIPsolveiteration(relaxscip,nSlotConss,&subgradients,2,&stepsize,&bestsolvals,&upperbound, k);    
       SCIP_CALL(SCIPduplicateBlockMemoryArray(scip, &(relaxdata->bestsolvals), bestsolvals, nvars+1));
       // printf("\n best obj = %f \n",bestsolvals[nvars]);
 

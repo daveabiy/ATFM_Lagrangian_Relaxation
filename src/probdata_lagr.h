@@ -16,10 +16,17 @@
 /*classifying and storing the slot and start constraints in PROBDATA
 create probdata*/
 SCIP_RETCODE SCIPcreateprobdata(
-    SCIP* scip,
-    SCIP_ProbData** probdata
-    );
+    SCIP*                  scip,
+    SCIP_ProbData**        probdata,
+    SCIP_CONS**            conss,
+    SCIP_VAR**            vars,
+    SCIP_VAR***            varbuffers,
+    int**                   badconss
+);
 
+int SCIPgetallnconsvars(
+SCIP_ProbData* probdata
+    );
 SCIP_RETCODE GetNGoodandNbad(
    SCIP* scip,
    int* nbad,
@@ -32,12 +39,30 @@ SCIP_RETCODE GetNGoodandNbad(
 int* SCIPconsGetvarids(
     SCIP_ProbData* probdata
     );
+int SCIPgetallmaxnconsvars(
+SCIP_ProbData* probdata
+);
 
+int* SCIPlistnconsvars(
+SCIP_ProbData* probdata
+);
+
+SCIP_Real getnorm(SCIP_Real* array, int sizeofarray, SCIP_Real stepsize);
+
+int* SCIPlistconsvarids(
+SCIP_ProbData* probdata
+);
 
 SCIP_CONS** SCIPgetSlotConss(
 SCIP_ProbData* probdata
     );
-
+SCIP_RETCODE scipgetsolutions(
+    SCIP* scip, SCIP_VAR** vars,
+    SCIP_Real** solvals, 
+    SCIP_Real* relaxval, 
+    SCIP_Real* dualmultipliers, 
+    SCIP_Real sumofduals,
+    SCIP_SOL** bestsol);
 
 int SCIPgetNSlotConss(
 SCIP_ProbData* probdata

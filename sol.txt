@@ -1,0 +1,251 @@
+number of solutions 1, first iteration 	 bound=2.000000, 	 objsol=2.000000 
+lowerbound = 1.000000 
+ number of solutions 1, first iteration 	 bound=15.000000, 	 objsol=15.000000 
+lowerbound = 1.000000 
+ number of solutions 1, first iteration 	 bound=28.000000, 	 objsol=28.000000 
+lowerbound = 1.000000 
+ number of solutions 1, first iteration 	 bound=41.000000, 	 objsol=41.000000 
+lowerbound = 1.000000 
+ number of solutions 1, first iteration 	 bound=54.000000, 	 objsol=54.000000 
+lowerbound = 1.000000 
+ number of solutions 1, first iteration 	 bound=67.000000, 	 objsol=67.000000 
+lowerbound = 1.000000 
+ number of solutions 1, first iteration 	 bound=80.000000, 	 objsol=80.000000 
+lowerbound = 1.000000 
+ number of solutions 1, first iteration 	 bound=93.000000, 	 objsol=93.000000 
+lowerbound = 1.000000 
+ number of solutions 2, first iteration 	 bound=100.000000, 	 objsol=100.000000 
+lowerbound = 46.000000 
+ number of solutions 2, first iteration 	 bound=104.000000, 	 objsol=104.000000 
+lowerbound = 1.000000 
+ number of solutions 2, first iteration 	 bound=102.000000, 	 objsol=102.000000 
+lowerbound = 46.000000 
+ number of solutions 2, first iteration 	 bound=106.000000, 	 objsol=106.000000 
+lowerbound = 46.000000 
+ number of solutions 2, first iteration 	 bound=110.000000, 	 objsol=110.000000 
+lowerbound = 46.000000 
+ number of solutions 2, first iteration 	 bound=114.000000, 	 objsol=114.000000 
+lowerbound = 1.000000 
+ number of solutions 3, first iteration 	 bound=106.000000, 	 objsol=106.000000 
+lowerbound = 75.000000 
+ number of solutions 3, first iteration 	 bound=115.000000, 	 objsol=115.000000 
+lowerbound = 46.000000 
+ number of solutions 3, first iteration 	 bound=118.000000, 	 objsol=118.000000 
+lowerbound = 1.000000 
+ number of solutions 3, first iteration 	 bound=112.000000, 	 objsol=112.000000 
+lowerbound = 75.000000 
+ number of solutions 4, first iteration 	 bound=119.000000, 	 objsol=119.000000 
+lowerbound = 31.000000 
+ number of solutions 4, first iteration 	 bound=122.000000, 	 objsol=122.000000 
+lowerbound = 75.000000 
+ number of solutions 4, first iteration 	 bound=117.000000, 	 objsol=117.000000 
+lowerbound = 1.000000 
+ number of solutions 4, first iteration 	 bound=124.000000, 	 objsol=124.000000 
+lowerbound = 75.000000 
+ number of solutions 4, first iteration 	 bound=123.000000, 	 objsol=123.000000 
+lowerbound = 1.000000 
+ number of solutions 4, first iteration 	 bound=126.000000, 	 objsol=126.000000 
+lowerbound = 75.000000 
+ number of solutions 4, first iteration 	 bound=125.000000, 	 objsol=125.000000 
+lowerbound = 31.000000 
+ number of solutions 4, first iteration 	 bound=130.000000, 	 objsol=130.000000 
+lowerbound = 31.000000 
+ number of solutions 5, first iteration 	 bound=132.000000, 	 objsol=132.000000 
+lowerbound = 45.000000 
+ number of solutions 6, first iteration 	 bound=134.000000, 	 objsol=134.000000 
+lowerbound = 45.000000 
+ number of solutions 6, first iteration 	 bound=135.000000, 	 objsol=135.000000 
+lowerbound = 31.000000 
+ number of solutions 6, first iteration 	 bound=136.000000, 	 objsol=136.000000 
+lowerbound = 75.000000 
+ number of solutions 6, first iteration 	 bound=133.000000, 	 objsol=133.000000 
+lowerbound = 1.000000 
+ number of solutions 6, first iteration 	 bound=138.000000, 	 objsol=138.000000 
+lowerbound = 75.000000 
+ number of solutions 6, first iteration 	 bound=139.000000, 	 objsol=139.000000 
+lowerbound = 1.000000 
+ number of solutions 6, first iteration 	 bound=140.000000, 	 objsol=140.000000 
+lowerbound = 75.000000 
+ number of solutions 6, first iteration 	 bound=141.000000, 	 objsol=141.000000 
+lowerbound = 31.000000 
+ number of solutions 6, first iteration 	 bound=145.000000, 	 objsol=145.000000 
+lowerbound = 45.000000 
+ number of solutions 6, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 45.000000 
+ number of solutions 6, first iteration 	 bound=147.000000, 	 objsol=147.000000 
+lowerbound = 31.000000 
+ number of solutions 6, first iteration 	 bound=150.000000, 	 objsol=150.000000 
+lowerbound = 45.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ number of solutions 7, first iteration 	 bound=148.000000, 	 objsol=148.000000 
+lowerbound = 120.000000 
+ number of solutions 7, first iteration 	 bound=146.000000, 	 objsol=146.000000 
+lowerbound = 31.000000 
+ 

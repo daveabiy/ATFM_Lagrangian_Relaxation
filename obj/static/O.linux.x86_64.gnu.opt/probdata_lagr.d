@@ -86,4 +86,4 @@ obj/static/O.linux.x86_64.gnu.opt/probdata_lagr.o: src/probdata_lagr.cpp \
  ../../src/scip/scip_solve.h ../../src/scip/scip_solvingstats.h \
  ../../src/scip/scip_table.h ../../src/scip/scip_timing.h \
  ../../src/scip/scip_tree.h ../../src/scip/scip_validation.h \
- ../../src/scip/scip_var.h src/vardata_lagr.h
+ ../../src/scip/scip_var.h src/vardata_lagr.h src/relax_lagr.h
