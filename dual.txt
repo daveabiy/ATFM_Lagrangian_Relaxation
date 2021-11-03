@@ -1,0 +1,531 @@
+<<<<<<< HEAD
+=======
+objective value:                                    1
+t_x_{1}_{0}                                         1 	(obj:1)
+t_x_{2}_{0}                                         1 	(obj:0)
+t_x_{3}_{0}                                         1 	(obj:0)
+t_x_{4}_{0}                                         1 	(obj:0)
+t_x_{5}_{0}                                         1 	(obj:0)
+t_x_{6}_{0}                                         1 	(obj:0)
+dualbound = 1.000000, lowerbound=1.000000, norm of subgrad 7.280110	 stepsize= 8.000000 
+ then dual = 8.000000 step size 8.000000, subgradient 1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 16.000000 step size 8.000000, subgradient 2.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 16.000000 step size 8.000000, subgradient 2.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 16.000000 step size 8.000000, subgradient 2.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 8.000000, subgradient -1.000000 
+objective value:                                   34
+t_x_{1}_{15}                                        1 	(obj:15)
+t_x_{2}_{15}                                        1 	(obj:15)
+t_x_{3}_{15}                                        1 	(obj:15)
+t_x_{4}_{15}                                        1 	(obj:15)
+t_x_{5}_{15}                                        1 	(obj:15)
+t_x_{6}_{15}                                        1 	(obj:15)
+dualbound = 90.000000, lowerbound=90.000000, norm of subgrad 6.952218	 stepsize= 3.333333 
+ then dual = 4.666667 step size 3.333333, subgradient -1.000000 
+ then dual = 3.333333 step size 3.333333, subgradient 1.000000 
+ then dual = 0.000000 step size 3.333333, subgradient -1.000000 
+ then dual = 0.000000 step size 3.333333, subgradient -1.000000 
+ then dual = 0.000000 step size 3.333333, subgradient -1.000000 
+ then dual = 0.000000 step size 3.333333, subgradient -1.000000 
+ then dual = 0.000000 step size 3.333333, subgradient -1.000000 
+ then dual = 0.000000 step size 3.333333, subgradient -1.000000 
+ then dual = 0.000000 step size 3.333333, subgradient -1.000000 
+ then dual = 12.666667 step size 3.333333, subgradient -1.000000 
+ then dual = 6.666667 step size 3.333333, subgradient 2.000000 
+ then dual = 0.000000 step size 3.333333, subgradient -1.000000 
+ then dual = 0.000000 step size 3.333333, subgradient -1.000000 
+ then dual = 0.000000 step size 3.333333, subgradient -1.000000 
+ then dual = 0.000000 step size 3.333333, subgradient -1.000000 
+ then dual = 0.000000 step size 3.333333, subgradient -1.000000 
+ then dual = 0.000000 step size 3.333333, subgradient -1.000000 
+ then dual = 0.000000 step size 3.333333, subgradient -1.000000 
+ then dual = 12.666667 step size 3.333333, subgradient -1.000000 
+ then dual = 6.666667 step size 3.333333, subgradient 2.000000 
+ then dual = 0.000000 step size 3.333333, subgradient -1.000000 
+ then dual = 0.000000 step size 3.333333, subgradient -1.000000 
+ then dual = 0.000000 step size 3.333333, subgradient -1.000000 
+ then dual = 0.000000 step size 3.333333, subgradient -1.000000 
+ then dual = 0.000000 step size 3.333333, subgradient -1.000000 
+ then dual = 0.000000 step size 3.333333, subgradient -1.000000 
+ then dual = 0.000000 step size 3.333333, subgradient -1.000000 
+ then dual = 12.666667 step size 3.333333, subgradient -1.000000 
+ then dual = 6.666667 step size 3.333333, subgradient 2.000000 
+ then dual = 0.000000 step size 3.333333, subgradient -1.000000 
+ then dual = 0.000000 step size 3.333333, subgradient -1.000000 
+ then dual = 0.000000 step size 3.333333, subgradient -1.000000 
+ then dual = 0.000000 step size 3.333333, subgradient -1.000000 
+ then dual = 0.000000 step size 3.333333, subgradient -1.000000 
+ then dual = 0.000000 step size 3.333333, subgradient -1.000000 
+ then dual = 0.000000 step size 3.333333, subgradient -1.000000 
+objective value:                     58.3333333333333
+t_x_{1}_{0}                                         1 	(obj:18.3333333333333)
+t_x_{2}_{0}                                         1 	(obj:17.3333333333333)
+t_x_{3}_{0}                                         1 	(obj:25.3333333333333)
+t_x_{4}_{0}                                         1 	(obj:25.3333333333333)
+t_x_{5}_{0}                                         1 	(obj:25.3333333333333)
+t_x_{6}_{0}                                         1 	(obj:12.6666666666667)
+dualbound = 124.333333, lowerbound=1.000000, norm of subgrad 6.825198	 stepsize= 1.583333 
+ then dual = 6.250000 step size 1.583333, subgradient 1.000000 
+ then dual = 1.750000 step size 1.583333, subgradient -1.000000 
+ then dual = 0.000000 step size 1.583333, subgradient -1.000000 
+ then dual = 0.000000 step size 1.583333, subgradient -1.000000 
+ then dual = 0.000000 step size 1.583333, subgradient -1.000000 
+ then dual = 0.000000 step size 1.583333, subgradient -1.000000 
+ then dual = 0.000000 step size 1.583333, subgradient -1.000000 
+ then dual = 0.000000 step size 1.583333, subgradient -1.000000 
+ then dual = 0.000000 step size 1.583333, subgradient -1.000000 
+ then dual = 15.833333 step size 1.583333, subgradient 2.000000 
+ then dual = 5.083333 step size 1.583333, subgradient -1.000000 
+ then dual = 0.000000 step size 1.583333, subgradient -1.000000 
+ then dual = 0.000000 step size 1.583333, subgradient -1.000000 
+ then dual = 0.000000 step size 1.583333, subgradient -1.000000 
+ then dual = 0.000000 step size 1.583333, subgradient -1.000000 
+ then dual = 0.000000 step size 1.583333, subgradient -1.000000 
+ then dual = 0.000000 step size 1.583333, subgradient -1.000000 
+ then dual = 0.000000 step size 1.583333, subgradient -1.000000 
+ then dual = 15.833333 step size 1.583333, subgradient 2.000000 
+ then dual = 5.083333 step size 1.583333, subgradient -1.000000 
+ then dual = 0.000000 step size 1.583333, subgradient -1.000000 
+ then dual = 0.000000 step size 1.583333, subgradient -1.000000 
+ then dual = 0.000000 step size 1.583333, subgradient -1.000000 
+ then dual = 0.000000 step size 1.583333, subgradient -1.000000 
+ then dual = 0.000000 step size 1.583333, subgradient -1.000000 
+ then dual = 0.000000 step size 1.583333, subgradient -1.000000 
+ then dual = 0.000000 step size 1.583333, subgradient -1.000000 
+ then dual = 15.833333 step size 1.583333, subgradient 2.000000 
+ then dual = 5.083333 step size 1.583333, subgradient -1.000000 
+ then dual = 0.000000 step size 1.583333, subgradient -1.000000 
+ then dual = 0.000000 step size 1.583333, subgradient -1.000000 
+ then dual = 0.000000 step size 1.583333, subgradient -1.000000 
+ then dual = 0.000000 step size 1.583333, subgradient -1.000000 
+ then dual = 0.000000 step size 1.583333, subgradient -1.000000 
+ then dual = 0.000000 step size 1.583333, subgradient -1.000000 
+ then dual = 0.000000 step size 1.583333, subgradient -1.000000 
+objective value:                                64.25
+t_x_{1}_{15}                                        1 	(obj:21.8333333333333)
+t_x_{2}_{15}                                        1 	(obj:21.8333333333333)
+t_x_{3}_{15}                                        1 	(obj:25.1666666666667)
+t_x_{4}_{15}                                        1 	(obj:25.1666666666667)
+t_x_{5}_{15}                                        1 	(obj:25.1666666666667)
+t_x_{6}_{0}                                         1 	(obj:15.8333333333333)
+dualbound = 135.000000, lowerbound=75.000000, norm of subgrad 6.489735	 stepsize= 1.116667 
+ then dual = 5.133333 step size 1.116667, subgradient -1.000000 
+ then dual = 2.866667 step size 1.116667, subgradient 1.000000 
+ then dual = 0.000000 step size 1.116667, subgradient -1.000000 
+ then dual = 0.000000 step size 1.116667, subgradient -1.000000 
+ then dual = 0.000000 step size 1.116667, subgradient -1.000000 
+ then dual = 0.000000 step size 1.116667, subgradient -1.000000 
+ then dual = 0.000000 step size 1.116667, subgradient -1.000000 
+ then dual = 0.000000 step size 1.116667, subgradient -1.000000 
+ then dual = 0.000000 step size 1.116667, subgradient -1.000000 
+ then dual = 14.716667 step size 1.116667, subgradient -1.000000 
+ then dual = 7.316667 step size 1.116667, subgradient 2.000000 
+ then dual = 0.000000 step size 1.116667, subgradient -1.000000 
+ then dual = 0.000000 step size 1.116667, subgradient -1.000000 
+ then dual = 0.000000 step size 1.116667, subgradient -1.000000 
+ then dual = 0.000000 step size 1.116667, subgradient -1.000000 
+ then dual = 0.000000 step size 1.116667, subgradient -1.000000 
+ then dual = 0.000000 step size 1.116667, subgradient -1.000000 
+ then dual = 0.000000 step size 1.116667, subgradient -1.000000 
+ then dual = 14.716667 step size 1.116667, subgradient -1.000000 
+ then dual = 7.316667 step size 1.116667, subgradient 2.000000 
+ then dual = 0.000000 step size 1.116667, subgradient -1.000000 
+ then dual = 0.000000 step size 1.116667, subgradient -1.000000 
+ then dual = 0.000000 step size 1.116667, subgradient -1.000000 
+ then dual = 0.000000 step size 1.116667, subgradient -1.000000 
+ then dual = 0.000000 step size 1.116667, subgradient -1.000000 
+ then dual = 0.000000 step size 1.116667, subgradient -1.000000 
+ then dual = 0.000000 step size 1.116667, subgradient -1.000000 
+ then dual = 15.833333 step size 1.116667, subgradient 0.000000 
+ then dual = 6.200000 step size 1.116667, subgradient 1.000000 
+ then dual = 0.000000 step size 1.116667, subgradient -1.000000 
+ then dual = 0.000000 step size 1.116667, subgradient -1.000000 
+ then dual = 0.000000 step size 1.116667, subgradient -1.000000 
+ then dual = 0.000000 step size 1.116667, subgradient -1.000000 
+ then dual = 0.000000 step size 1.116667, subgradient -1.000000 
+ then dual = 0.000000 step size 1.116667, subgradient -1.000000 
+ then dual = 0.000000 step size 1.116667, subgradient -1.000000 
+objective value:                                 68.9
+t_x_{1}_{0}                                         1 	(obj:20.85)
+t_x_{2}_{0}                                         1 	(obj:19.85)
+t_x_{3}_{0}                                         1 	(obj:29.4333333333333)
+t_x_{4}_{15}                                        1 	(obj:28.5166666666667)
+t_x_{5}_{15}                                        1 	(obj:28.5166666666667)
+t_x_{6}_{0}                                         1 	(obj:15.8333333333333)
+dualbound = 143.000000, lowerbound=31.000000, norm of subgrad 5.832619	 stepsize= 1.019444 
+ then dual = 6.152778 step size 1.019444, subgradient 1.000000 
+ then dual = 1.847222 step size 1.019444, subgradient -1.000000 
+ then dual = 0.000000 step size 1.019444, subgradient -1.000000 
+ then dual = 0.000000 step size 1.019444, subgradient -1.000000 
+ then dual = 0.000000 step size 1.019444, subgradient -1.000000 
+ then dual = 0.000000 step size 1.019444, subgradient -1.000000 
+ then dual = 0.000000 step size 1.019444, subgradient -1.000000 
+ then dual = 0.000000 step size 1.019444, subgradient -1.000000 
+ then dual = 0.000000 step size 1.019444, subgradient -1.000000 
+ then dual = 15.736111 step size 1.019444, subgradient 1.000000 
+ then dual = 7.316667 step size 1.019444, subgradient 0.000000 
+ then dual = 0.000000 step size 1.019444, subgradient -1.000000 
+ then dual = 0.000000 step size 1.019444, subgradient -1.000000 
+ then dual = 0.000000 step size 1.019444, subgradient -1.000000 
+ then dual = 0.000000 step size 1.019444, subgradient -1.000000 
+ then dual = 0.000000 step size 1.019444, subgradient -1.000000 
+ then dual = 0.000000 step size 1.019444, subgradient -1.000000 
+ then dual = 0.000000 step size 1.019444, subgradient -1.000000 
+ then dual = 15.736111 step size 1.019444, subgradient 1.000000 
+ then dual = 7.316667 step size 1.019444, subgradient 0.000000 
+ then dual = 0.000000 step size 1.019444, subgradient -1.000000 
+ then dual = 0.000000 step size 1.019444, subgradient -1.000000 
+ then dual = 0.000000 step size 1.019444, subgradient -1.000000 
+ then dual = 0.000000 step size 1.019444, subgradient -1.000000 
+ then dual = 0.000000 step size 1.019444, subgradient -1.000000 
+ then dual = 0.000000 step size 1.019444, subgradient -1.000000 
+ then dual = 0.000000 step size 1.019444, subgradient -1.000000 
+ then dual = 15.833333 step size 1.019444, subgradient 0.000000 
+ then dual = 7.219444 step size 1.019444, subgradient 1.000000 
+ then dual = 0.000000 step size 1.019444, subgradient -1.000000 
+ then dual = 0.000000 step size 1.019444, subgradient -1.000000 
+ then dual = 0.000000 step size 1.019444, subgradient -1.000000 
+ then dual = 0.000000 step size 1.019444, subgradient -1.000000 
+ then dual = 0.000000 step size 1.019444, subgradient -1.000000 
+ then dual = 0.000000 step size 1.019444, subgradient -1.000000 
+ then dual = 0.000000 step size 1.019444, subgradient -1.000000 
+objective value:                     72.1583333333333
+t_x_{1}_{0}                                         1 	(obj:22.8888888888889)
+t_x_{2}_{0}                                         1 	(obj:21.8888888888889)
+t_x_{3}_{15}                                        1 	(obj:29.6333333333333)
+t_x_{4}_{15}                                        1 	(obj:29.5361111111111)
+t_x_{5}_{15}                                        1 	(obj:29.5361111111111)
+t_x_{6}_{0}                                         1 	(obj:15.8333333333333)
+dualbound = 149.316667, lowerbound=46.000000, norm of subgrad 5.831190	 stepsize= 1.002778 
+ then dual = 7.155556 step size 1.002778, subgradient 1.000000 
+ then dual = 0.844444 step size 1.002778, subgradient -1.000000 
+ then dual = 0.000000 step size 1.002778, subgradient -1.000000 
+ then dual = 0.000000 step size 1.002778, subgradient -1.000000 
+ then dual = 0.000000 step size 1.002778, subgradient -1.000000 
+ then dual = 0.000000 step size 1.002778, subgradient -1.000000 
+ then dual = 0.000000 step size 1.002778, subgradient -1.000000 
+ then dual = 0.000000 step size 1.002778, subgradient -1.000000 
+ then dual = 0.000000 step size 1.002778, subgradient -1.000000 
+ then dual = 15.736111 step size 1.002778, subgradient 0.000000 
+ then dual = 8.319444 step size 1.002778, subgradient 1.000000 
+ then dual = 0.000000 step size 1.002778, subgradient -1.000000 
+ then dual = 0.000000 step size 1.002778, subgradient -1.000000 
+ then dual = 0.000000 step size 1.002778, subgradient -1.000000 
+ then dual = 0.000000 step size 1.002778, subgradient -1.000000 
+ then dual = 0.000000 step size 1.002778, subgradient -1.000000 
+ then dual = 0.000000 step size 1.002778, subgradient -1.000000 
+ then dual = 0.000000 step size 1.002778, subgradient -1.000000 
+ then dual = 15.736111 step size 1.002778, subgradient 0.000000 
+ then dual = 8.319444 step size 1.002778, subgradient 1.000000 
+ then dual = 0.000000 step size 1.002778, subgradient -1.000000 
+ then dual = 0.000000 step size 1.002778, subgradient -1.000000 
+ then dual = 0.000000 step size 1.002778, subgradient -1.000000 
+ then dual = 0.000000 step size 1.002778, subgradient -1.000000 
+ then dual = 0.000000 step size 1.002778, subgradient -1.000000 
+ then dual = 0.000000 step size 1.002778, subgradient -1.000000 
+ then dual = 0.000000 step size 1.002778, subgradient -1.000000 
+ then dual = 15.833333 step size 1.002778, subgradient 0.000000 
+ then dual = 8.222222 step size 1.002778, subgradient 1.000000 
+ then dual = 0.000000 step size 1.002778, subgradient -1.000000 
+ then dual = 0.000000 step size 1.002778, subgradient -1.000000 
+ then dual = 0.000000 step size 1.002778, subgradient -1.000000 
+ then dual = 0.000000 step size 1.002778, subgradient -1.000000 
+ then dual = 0.000000 step size 1.002778, subgradient -1.000000 
+ then dual = 0.000000 step size 1.002778, subgradient -1.000000 
+ then dual = 0.000000 step size 1.002778, subgradient -1.000000 
+objective value:                                72.45
+t_x_{1}_{0}                                         1 	(obj:23.8916666666667)
+t_x_{2}_{0}                                         1 	(obj:22.8916666666667)
+t_x_{3}_{30}                                        1 	(obj:30)
+t_x_{4}_{30}                                        1 	(obj:30)
+t_x_{5}_{30}                                        1 	(obj:30)
+t_x_{6}_{0}                                         1 	(obj:15.8333333333333)
+dualbound = 152.616667, lowerbound=91.000000, norm of subgrad 5.830982	 stepsize= 1.000347 
+ then dual = 8.155903 step size 1.000347, subgradient 1.000000 
+ then dual = 0.000000 step size 1.000347, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000347, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000347, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000347, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000347, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000347, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000347, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000347, subgradient -1.000000 
+ then dual = 15.736111 step size 1.000347, subgradient 0.000000 
+ then dual = 7.319097 step size 1.000347, subgradient -1.000000 
+ then dual = 1.000347 step size 1.000347, subgradient 1.000000 
+ then dual = 0.000000 step size 1.000347, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000347, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000347, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000347, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000347, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000347, subgradient -1.000000 
+ then dual = 15.736111 step size 1.000347, subgradient 0.000000 
+ then dual = 7.319097 step size 1.000347, subgradient -1.000000 
+ then dual = 1.000347 step size 1.000347, subgradient 1.000000 
+ then dual = 0.000000 step size 1.000347, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000347, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000347, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000347, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000347, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000347, subgradient -1.000000 
+ then dual = 15.833333 step size 1.000347, subgradient 0.000000 
+ then dual = 7.221875 step size 1.000347, subgradient -1.000000 
+ then dual = 1.000347 step size 1.000347, subgradient 1.000000 
+ then dual = 0.000000 step size 1.000347, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000347, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000347, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000347, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000347, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000347, subgradient -1.000000 
+objective value:                     68.8690972222222
+t_x_{1}_{15}                                        1 	(obj:22.3190972222222)
+t_x_{2}_{15}                                        1 	(obj:22.3190972222222)
+t_x_{3}_{15}                                        1 	(obj:29.6381944444444)
+t_x_{4}_{15}                                        1 	(obj:29.5409722222222)
+t_x_{5}_{15}                                        1 	(obj:29.5409722222222)
+t_x_{6}_{0}                                         1 	(obj:15.8333333333333)
+dualbound = 149.191667, lowerbound=75.000000, norm of subgrad 6.480744	 stepsize= 1.000039 
+ then dual = 7.155864 step size 1.000039, subgradient -1.000000 
+ then dual = 1.000039 step size 1.000039, subgradient 1.000000 
+ then dual = 0.000000 step size 1.000039, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000039, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000039, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000039, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000039, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000039, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000039, subgradient -1.000000 
+ then dual = 14.736073 step size 1.000039, subgradient -1.000000 
+ then dual = 9.319174 step size 1.000039, subgradient 2.000000 
+ then dual = 0.000309 step size 1.000039, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000039, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000039, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000039, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000039, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000039, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000039, subgradient -1.000000 
+ then dual = 14.736073 step size 1.000039, subgradient -1.000000 
+ then dual = 9.319174 step size 1.000039, subgradient 2.000000 
+ then dual = 0.000309 step size 1.000039, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000039, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000039, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000039, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000039, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000039, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000039, subgradient -1.000000 
+ then dual = 15.833333 step size 1.000039, subgradient 0.000000 
+ then dual = 8.221914 step size 1.000039, subgradient 1.000000 
+ then dual = 0.000309 step size 1.000039, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000039, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000039, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000039, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000039, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000039, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000039, subgradient -1.000000 
+objective value:                     69.7680169753086
+t_x_{1}_{0}                                         1 	(obj:22.8919367283951)
+t_x_{2}_{0}                                         1 	(obj:21.8919367283951)
+t_x_{3}_{0}                                         1 	(obj:29.4721450617284)
+t_x_{4}_{30}                                        1 	(obj:30.0006172839506)
+t_x_{5}_{30}                                        1 	(obj:30.0006172839506)
+t_x_{6}_{0}                                         1 	(obj:15.8333333333333)
+dualbound = 150.090586, lowerbound=61.000000, norm of subgrad 5.830952	 stepsize= 1.000004 
+ then dual = 8.155868 step size 1.000004, subgradient 1.000000 
+ then dual = 0.000035 step size 1.000004, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000004, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000004, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000004, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000004, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000004, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000004, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000004, subgradient -1.000000 
+ then dual = 15.736076 step size 1.000004, subgradient 1.000000 
+ then dual = 8.319171 step size 1.000004, subgradient -1.000000 
+ then dual = 0.000309 step size 1.000004, subgradient 0.000000 
+ then dual = 0.000000 step size 1.000004, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000004, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000004, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000004, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000004, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000004, subgradient -1.000000 
+ then dual = 15.736076 step size 1.000004, subgradient 1.000000 
+ then dual = 8.319171 step size 1.000004, subgradient -1.000000 
+ then dual = 0.000309 step size 1.000004, subgradient 0.000000 
+ then dual = 0.000000 step size 1.000004, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000004, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000004, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000004, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000004, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000004, subgradient -1.000000 
+ then dual = 15.833333 step size 1.000004, subgradient 0.000000 
+ then dual = 7.221910 step size 1.000004, subgradient -1.000000 
+ then dual = 1.000312 step size 1.000004, subgradient 1.000000 
+ then dual = 0.000000 step size 1.000004, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000004, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000004, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000004, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000004, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000004, subgradient -1.000000 
+objective value:                     73.2319521604938
+t_x_{1}_{15}                                        1 	(obj:23.3192052469136)
+t_x_{2}_{15}                                        1 	(obj:23.3192052469136)
+t_x_{3}_{30}                                        1 	(obj:30.0006172839506)
+t_x_{4}_{15}                                        1 	(obj:30.5410802469136)
+t_x_{5}_{15}                                        1 	(obj:30.5410802469136)
+t_x_{6}_{0}                                         1 	(obj:15.8333333333333)
+dualbound = 153.554522, lowerbound=90.000000, norm of subgrad 5.830952	 stepsize= 1.000000 
+ then dual = 7.155868 step size 1.000000, subgradient -1.000000 
+ then dual = 1.000035 step size 1.000000, subgradient 1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 14.736076 step size 1.000000, subgradient -1.000000 
+ then dual = 9.319171 step size 1.000000, subgradient 1.000000 
+ then dual = 0.000309 step size 1.000000, subgradient 0.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 14.736076 step size 1.000000, subgradient -1.000000 
+ then dual = 9.319171 step size 1.000000, subgradient 1.000000 
+ then dual = 0.000309 step size 1.000000, subgradient 0.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 15.833333 step size 1.000000, subgradient 0.000000 
+ then dual = 8.221910 step size 1.000000, subgradient 1.000000 
+ then dual = 0.000312 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+objective value:                       69.76804503367
+t_x_{1}_{0}                                         1 	(obj:22.8919437429854)
+t_x_{2}_{0}                                         1 	(obj:21.8919437429854)
+t_x_{3}_{0}                                         1 	(obj:29.4721520763187)
+t_x_{4}_{30}                                        1 	(obj:30.0006207912458)
+t_x_{5}_{30}                                        1 	(obj:30.0006207912458)
+t_x_{6}_{0}                                         1 	(obj:15.8333333333333)
+dualbound = 150.090614, lowerbound=61.000000, norm of subgrad 5.830952	 stepsize= 1.000000 
+ then dual = 8.155868 step size 1.000000, subgradient 1.000000 
+ then dual = 0.000035 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 15.736076 step size 1.000000, subgradient 1.000000 
+ then dual = 8.319171 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000309 step size 1.000000, subgradient 0.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 15.736076 step size 1.000000, subgradient 1.000000 
+ then dual = 8.319171 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000309 step size 1.000000, subgradient 0.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 15.833333 step size 1.000000, subgradient 0.000000 
+ then dual = 7.221910 step size 1.000000, subgradient -1.000000 
+ then dual = 1.000312 step size 1.000000, subgradient 1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+objective value:                     73.2319547325103
+t_x_{1}_{15}                                        1 	(obj:23.3192058899177)
+t_x_{2}_{15}                                        1 	(obj:23.3192058899177)
+t_x_{3}_{30}                                        1 	(obj:30.0006172839506)
+t_x_{4}_{15}                                        1 	(obj:30.5410808899177)
+t_x_{5}_{15}                                        1 	(obj:30.5410808899177)
+t_x_{6}_{0}                                         1 	(obj:15.8333333333333)
+dualbound = 153.554524, lowerbound=90.000000, norm of subgrad 5.830952	 stepsize= 1.000000 
+ then dual = 7.155868 step size 1.000000, subgradient -1.000000 
+ then dual = 1.000035 step size 1.000000, subgradient 1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 14.736076 step size 1.000000, subgradient -1.000000 
+ then dual = 9.319171 step size 1.000000, subgradient 1.000000 
+ then dual = 0.000309 step size 1.000000, subgradient 0.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 14.736076 step size 1.000000, subgradient -1.000000 
+ then dual = 9.319171 step size 1.000000, subgradient 1.000000 
+ then dual = 0.000309 step size 1.000000, subgradient 0.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 15.833333 step size 1.000000, subgradient 0.000000 
+ then dual = 8.221910 step size 1.000000, subgradient 1.000000 
+ then dual = 0.000312 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+ then dual = 0.000000 step size 1.000000, subgradient -1.000000 
+>>>>>>> 3d92d06a76cc6c4667871c4c3b4d0e3184fc9a3b

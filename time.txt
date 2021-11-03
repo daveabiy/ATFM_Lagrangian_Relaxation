@@ -1,4 +1,5 @@
 
+<<<<<<< HEAD
  row and column identified in (sec) : 5.892216
 
  finished changing the variable's weight after (sec) : 0.000992
@@ -1952,3 +1953,114 @@
 187.977834
 
  finished changing the variable's weight after (sec) : 187.978965
+=======
+ row and column identified in (sec) : 0.001725
+
+ finished changing the variable's weight after (sec) : 0.001725
+
+ first iteration: problem solved after (sec) : 0.001725
+
+ subgradients found after (sec) : 0.001725
+, lowerbound = 1.000000 
+
+ new dual found after (sec) : 0.001725
+
+ finished changing the variable's weight after (sec) : 0.001725
+
+ first iteration: problem solved after (sec) : 0.001725
+
+ subgradients found after (sec) : 0.001725
+, lowerbound = 90.000000 
+
+ new dual found after (sec) : 0.001725
+
+ finished changing the variable's weight after (sec) : 0.001725
+
+ first iteration: problem solved after (sec) : 0.001725
+
+ subgradients found after (sec) : 0.001725
+, lowerbound = 1.000000 
+
+ new dual found after (sec) : 0.001725
+
+ finished changing the variable's weight after (sec) : 0.001725
+
+ first iteration: problem solved after (sec) : 0.001725
+
+ subgradients found after (sec) : 0.001725
+, lowerbound = 75.000000 
+
+ new dual found after (sec) : 0.001725
+
+ finished changing the variable's weight after (sec) : 0.001725
+
+ first iteration: problem solved after (sec) : 0.001725
+
+ subgradients found after (sec) : 0.001725
+, lowerbound = 31.000000 
+
+ new dual found after (sec) : 0.001725
+
+ finished changing the variable's weight after (sec) : 0.001725
+
+ first iteration: problem solved after (sec) : 0.001725
+
+ subgradients found after (sec) : 0.001725
+, lowerbound = 46.000000 
+
+ new dual found after (sec) : 0.001725
+
+ finished changing the variable's weight after (sec) : 0.001725
+
+ first iteration: problem solved after (sec) : 0.001725
+
+ subgradients found after (sec) : 0.001725
+, lowerbound = 91.000000 
+
+ new dual found after (sec) : 0.001725
+
+ finished changing the variable's weight after (sec) : 0.001725
+
+ first iteration: problem solved after (sec) : 0.001725
+
+ subgradients found after (sec) : 0.001725
+, lowerbound = 75.000000 
+
+ new dual found after (sec) : 0.001725
+
+ finished changing the variable's weight after (sec) : 0.001725
+
+ first iteration: problem solved after (sec) : 0.001725
+
+ subgradients found after (sec) : 0.001725
+, lowerbound = 61.000000 
+
+ new dual found after (sec) : 0.001725
+
+ finished changing the variable's weight after (sec) : 0.001725
+
+ first iteration: problem solved after (sec) : 0.001725
+
+ subgradients found after (sec) : 0.001725
+, lowerbound = 90.000000 
+
+ new dual found after (sec) : 0.001725
+
+ finished changing the variable's weight after (sec) : 0.001725
+
+ first iteration: problem solved after (sec) : 0.001725
+
+ subgradients found after (sec) : 0.001725
+, lowerbound = 61.000000 
+
+ new dual found after (sec) : 0.001725
+
+ finished changing the variable's weight after (sec) : 0.001725
+
+ first iteration: problem solved after (sec) : 0.001725
+
+ subgradients found after (sec) : 0.001725
+, lowerbound = 90.000000 
+
+ new dual found after (sec) : 0.001725
+>>>>>>> 3d92d06a76cc6c4667871c4c3b4d0e3184fc9a3b

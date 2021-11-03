@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 number of solutions 1, first iteration 	 bound=969553.451655, 	 objsol=969553.451655 
 number of solutions 2, first iteration 	 bound=911613.111366, 	 objsol=911613.111366 
 number of solutions 4, first iteration 	 bound=947154.171486, 	 objsol=947154.171486 
@@ -649,3 +650,30 @@ number of solutions 11, first iteration 	 bound=1336062.455449, 	 objsol=1336062
 number of solutions 9, first iteration 	 bound=1336062.871911, 	 objsol=1336062.871911 
 number of solutions 11, first iteration 	 bound=1336062.125530, 	 objsol=1336062.125530 
 number of solutions 9, first iteration 	 bound=1336062.948754, 	 objsol=1336062.948754 
+=======
+number of solutions 1, first iteration 	 bound=1.000000, 	 objsol=1.000000 
+lowerbound = 1.000000 
+ number of solutions 2, first iteration 	 bound=34.000000, 	 objsol=34.000000 
+lowerbound = 90.000000 
+ number of solutions 2, first iteration 	 bound=58.333333, 	 objsol=58.333333 
+lowerbound = 1.000000 
+ number of solutions 3, first iteration 	 bound=64.250000, 	 objsol=64.250000 
+lowerbound = 75.000000 
+ number of solutions 4, first iteration 	 bound=68.900000, 	 objsol=68.900000 
+lowerbound = 31.000000 
+ number of solutions 5, first iteration 	 bound=72.158333, 	 objsol=72.158333 
+lowerbound = 46.000000 
+ number of solutions 6, first iteration 	 bound=72.450000, 	 objsol=72.450000 
+lowerbound = 91.000000 
+ number of solutions 6, first iteration 	 bound=68.869097, 	 objsol=68.869097 
+lowerbound = 75.000000 
+ number of solutions 7, first iteration 	 bound=69.768017, 	 objsol=69.768017 
+lowerbound = 61.000000 
+ number of solutions 8, first iteration 	 bound=73.231952, 	 objsol=73.231952 
+lowerbound = 90.000000 
+ number of solutions 8, first iteration 	 bound=69.768045, 	 objsol=69.768045 
+lowerbound = 61.000000 
+ number of solutions 8, first iteration 	 bound=73.231955, 	 objsol=73.231955 
+lowerbound = 90.000000 
+ 
+>>>>>>> 3d92d06a76cc6c4667871c4c3b4d0e3184fc9a3b
