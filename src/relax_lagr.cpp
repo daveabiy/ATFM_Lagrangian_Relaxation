@@ -304,21 +304,13 @@ SCIP_DECL_RELAXINIT(relaxInitlagr)
    iter=fopen("iter.txt","wr");
 
 
-<<<<<<< HEAD
    //fprintf(lower, "hi");
-=======
-   fprintf(lower, "hi");
->>>>>>> 3d92d06a76cc6c4667871c4c3b4d0e3184fc9a3b
    SCIP_Real* solvals;  
    SCIP_CALL(SCIPallocBufferArray(relaxscip,&solvals,nvars+2)); 
    solvals[nvars+1]=0;  //for last solutions
    solvals[nvars]=0; //for best solution
 
-<<<<<<< HEAD
    int maxiter=1500;
-=======
-   int maxiter=12;
->>>>>>> 3d92d06a76cc6c4667871c4c3b4d0e3184fc9a3b
 
    int oscilatecounter=0;
    int improvementcounter = 0;
@@ -326,202 +318,288 @@ SCIP_DECL_RELAXINIT(relaxInitlagr)
    SCIP_Real oscilator2=0;
    SCIP_Real forcompare = -1000000000000000000;
    SCIP_CALL(SCIPstartClock(relaxscip,totaliteration)); 
-   
-   for(int iter=1;iter<=maxiter;iter++)
+
+   SCIP_Real* feasol;
+   SCIP_CALL(SCIPallocBufferArray(relaxscip,&feasol,nvars));               //will containt a feasible solution for our problem.
+   for(int v=0;v<nvars;v++)
    {
-      
-      for(int v=0;v<nvars;v++)
+      feasol[v]=-1;  //we assign initial values equal to -1, signifying that the variable's value hasn't been decided yet.
+   }
+
+   int* nvarsingoodconss;
+   SCIP_CALL(SCIPallocBufferArray(relaxscip,&nvarsingoodconss,SCIPgetNConss(relaxscip)));      //will contain {9,9,9,9,9,9} for the 6f4s problem.
+
+   int maxnvarsingoodconss = 0; //max number of variables found in a start constraint
+   int nconsvars = 0;            //number of vars in a startconss.
+
+   for(int r = 0; r<SCIPgetNConss(relaxscip);r++)
+   {
+      SCIP_CONS* cons = SCIPgetConss(relaxscip)[r];    
+      SCIP_CALL(SCIPgetConsNVars(relaxscip, cons, &nconsvars, &valid)); 
+      if(nconsvars>maxnvarsingoodconss){maxnvarsingoodconss=nconsvars;}
+      nvarsingoodconss[r]=nconsvars;
+   }
+
+   printf("%d \n",maxnvarsingoodconss);
+   
+   SCIP_VAR** VARSinsidegoodconss;             //will contain the variable in a start constraint
+   SCIP_CALL(SCIPallocBufferArray(relaxscip, &VARSinsidegoodconss, maxnvarsingoodconss));          //the size is the max num a start constraint can hold. We do this not to allocate memory over and over again. 
+
+   for(int r = 0; r<SCIPgetNConss(relaxscip);r++)
+   {
+      SCIP_CONS* cons = SCIPgetConss(relaxscip)[r];    
+      SCIP_CALL(SCIPgetConsNVars(relaxscip, cons, &nconsvars, &valid));
+      SCIP_CALL(SCIPgetConsVars(relaxscip, cons, VARSinsidegoodconss, nconsvars, &valid));
+      if (!valid){abort(); }
+      printf("%s\n",SCIPconsGetName(cons));
+      for (int j = 0; j < nconsvars; ++j)                                            /* (8) */
       {
-         SCIP_VAR* var = vars[v];
-         double sum =0;
+         SCIP_VAR* varx = (VARSinsidegoodconss)[j];
          
-         vardata=SCIPvarGetData(var);
-         int* varids = SCIPvardataGetvarids(vardata); 
-         assert(varids=!NULL);
-         int NVarInBadConss = SCIPvardataGetNVarInBadConss(vardata);
-         // if(NVarInBadConss==0){SCIPsetSolVal(relaxscip,) break;}
-         // else
-         // {
-         // SCIP_CALL(SCIPprintOrigProblem(relaxscip, AfterPreProcessing, "lp", FALSE));
-         // fprintf(varobjects,"%s \n",SCIPvarGetName(var));
-         for(int t=0;t<NVarInBadConss;t++)
+         int varbufindex = SCIPvarGetIndex(varx);  //get the index, which will be used in assigning values to the feassol.
+         assert(varbufindex != NULL);
+
+
+         if (feasol[varbufindex]==-1)
          {
-            sum += dualmultipliers[varids[t]];
-            // fprintf(varobjects,"{id = %d, dual = %f, sum = %f\t",varids[t], dualmultipliers[varids[t]],sum);
-         }
-         // fprintf(varobjects,"}\n\n");
-         SCIP_CALL(SCIPaddVarObj(relaxscip,var,sum));
+            feasol[varbufindex]=1;
+            for(int s=j+1; s<nconsvars;++s)
+            {
+               SCIP_VAR* varnext = (VARSinsidegoodconss)[s];
+               int varnextindex = SCIPvarGetIndex(varnext);
+               feasol[varnextindex]=0;
+            }
 
-         // }
-         
-         
-      }
+            vardata = SCIPvarGetData(varx);
+            int NVarInBadConss = SCIPvardataGetNVarInBadConss(vardata);
+            if(NVarInBadConss==0){feasol[varbufindex]==1;} //which means if there is no restriction put for that variable.
 
-      SCIPinfoMessage(relaxscip, TimeCollector, "\n finished changing the variable's weight after (sec) : %f\n", SCIPgetClockTime(relaxscip, totaliteration));
-      
-      SCIP_CALL(SCIPaddOrigObjoffset(relaxscip,-1*sumofduals));
-<<<<<<< HEAD
-      //SCIP_CALL(SCIPprintOrigProblem(relaxscip, AfterPreProcessing, "lp", FALSE));
-=======
-      SCIP_CALL(SCIPprintOrigProblem(relaxscip, AfterPreProcessing, "lp", FALSE));
->>>>>>> 3d92d06a76cc6c4667871c4c3b4d0e3184fc9a3b
-      SCIPsetMessagehdlrQuiet(relaxscip, TRUE);
-      // fclose(AfterPreProcessing);
-
-      SCIP_CALL( SCIPtransformProb(relaxscip) );
-      SCIP_CALL( SCIPsolve(relaxscip) );
-      relaxval = SCIPgetPrimalbound(relaxscip);
-      //printf("\ndualbound %f \n",SCIPgetDualbound(relaxscip));
-      fprintf(lower,"%f\n",SCIPgetPrimalbound(relaxscip));
-      SCIPdebugMessage("relaxation bound = %e status = %d\n", relaxval, SCIPgetStatus(relaxscip));
-
-      /*store the highest lower bound*/      
-      if(solvals[nvars]<SCIPgetPrimalbound(relaxscip)){solvals[nvars]=SCIPgetPrimalbound(relaxscip);}
-      fprintf(variableinfo,"%f\n",solvals[nvars]);
-
-      
-
-      /*make sure we're not oscilating by adding a counter, which checks the absolute value between the difference of the previous few steps and make sure it's not the same. */
-      oscilator2=abs(solvals[nvars+1]-SCIPgetPrimalbound(relaxscip));
-      if(oscilator1==oscilator2){oscilatecounter++;}
-      else{oscilator1=oscilator2; oscilatecounter==0;}
-      //if(oscilatecounter==5){printf("repetition"); break;}
-      //printf("dprev.sol=%f, current=%f, difference %f, coutner=%d, ",solvals[nvars+1],SCIPgetPrimalbound(relaxscip), oscilator2, oscilatecounter);
-      
-      /*store the solution on the last entry of solvals, so we can compare it in the next round for repetitions*/
-      solvals[nvars+1]=SCIPgetPrimalbound(relaxscip);
-
-      /*breaking criteria for iterations*/
-      if(solvals[nvars]>forcompare){forcompare=solvals[nvars]; improvementcounter=0;}
-      else{improvementcounter++;}
-      //if(improvementcounter==10){break; fprintf(variableinfo,"%d\n",iter);}
-      printf("terminator %d",improvementcounter);
-
-      /*get the best solution*/   
-      SCIP_SOL* bestsol = SCIPgetBestSol(relaxscip) ;
-      SCIP_SOL** sols = SCIPgetSols(relaxscip);
-      int nsols = SCIPgetNSols(relaxscip);
-      
-<<<<<<< HEAD
-      //fprintf(lower,"%d iteration \n",iter);
-      for(int n=0; n<nsols; n++)
-      {
-         //SCIP_CALL(SCIPprintSol(relaxscip,sols[n],lower,FALSE));
-=======
-      fprintf(lower,"%d iteration \n",iter);
-      for(int n=0; n<nsols; n++)
-      {
-         SCIP_CALL(SCIPprintSol(relaxscip,sols[n],lower,FALSE));
->>>>>>> 3d92d06a76cc6c4667871c4c3b4d0e3184fc9a3b
-      }
-      
-
-      /*text output*/
-      //SCIPinfoMessage(relaxscip, TimeCollector, "\n first iteration: problem solved after (sec) : %f\n", SCIPgetClockTime(relaxscip, totaliteration));
-      fprintf(solutions,"number of solutions %d, first iteration \t bound=%f, \t objsol=%f \n",nsols, SCIPgetPrimalbound(relaxscip),relaxval);
-      // SCIP_CALL(SCIPprintBestSol(relaxscip,solutions,FALSE));
-
-      /*store the solution in solvals so we can later export it to subgradient function*/
-      SCIP_Real lowerbound=0;
-      SCIPgetSolVals(relaxscip,bestsol,nvars,vars,solvals);
-      //SCIP_CALL(SCIPprintSol(relaxscip,bestsol,dual,FALSE));
-
-      SCIP_Real compare=0;
-      for (int v = 0; v<nvars; ++v)
-      {
-         compare += solvals[v]*weights[v]; 
-      }
-
-
-
-      //stepsize = (stepsize+iter)/double(iter+1); 
-      // fprintf(solutions, "\niteration %d\n",iter);
-      // fprintf(dual, "\niteration %d\n",iter);
-      // fprintf(variableinfo, "\niteration %d\n",iter);
-      // fprintf(varobjects, "\niteration %d\n",iter);
-
-      SCIP_CALL(SCIPaddOrigObjoffset(relaxscip,sumofduals));
-      // SCIP_CALL( SCIPfreeTransform(relaxscip) );
-      // SCIP_CALL( SCIPtransformProb(relaxscip) );
-
-      counter = 0;
-      int checker = 0;
-      for(int r=0; r<nSlotConss;++r)
-      {
-         id = badconss[r];
-         double ax=-1;
-         for(int s=counter;s<(counter+listnconsvars[r]);++s)
-         {
-            // printf("%s->",SCIPvarGetName(vars[listconsvarids[s]]));
-            ax+=SCIPgetSolVal(relaxscip,bestsol,vars[listconsvarids[s]]);
-            // fprintf(subgrad,"%s\t,%f\t, sum %f",SCIPvarGetName(vars[listconsvarids[s]]),SCIPgetSolVal(relaxscip,bestsol,vars[listconsvarids[s]]),ax);
+            //and now, we go to the other variables together found in the badconss.
             
+            int* varids = SCIPvardataGetvarids(vardata); //get the array containing the slots where the variable is located. 
+            assert(varids=!NULL);
+
+            for(int t=0; t<NVarInBadConss; ++t)
+            {
+               
+            }
+
+
          }
          
-         counter += listnconsvars[r];
-         if(ax>0){checker++;}
-         subgradients[r]=ax;
-         // fprintf(subgrad, "\n subgrad = %f \t",subgradients[r]);
          
-      }
-      /*breaking condition on finding a feasible solution*/
-      if(checker==0){printf("#*#*#*result found\n"); break;}
 
-      SCIP_CALL( SCIPfreeTransform(relaxscip) );
-      SCIP_CALL( SCIPtransformProb(relaxscip) );
+         
+         printf("(%s,%d,%f)\n",SCIPvarGetName(varx), varbufindex,feasol[varbufindex]);
+
+
+         
+
+      }
+      printf("\n");
+   }
+
+   
+
+   // for(int v=0;v<nvars;v++)
+   // {
+   //    SCIP_VAR* var = SCIPgetVars(scip)[i];
+   //    id = SCIPvarGetIndex(var);
+   //    vardata = SCIPvarGetData(var);
+      
+   //    printf(" %d ",id);
+
+   // }
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   // for(int iter=1;iter<=maxiter;iter++)
+   // {
+      
+   //    for(int v=0;v<nvars;v++)
+   //    {
+   //       SCIP_VAR* var = vars[v];
+   //       double sum =0;
+         
+   //       vardata=SCIPvarGetData(var);
+   //       int* varids = SCIPvardataGetvarids(vardata); 
+   //       assert(varids=!NULL);
+   //       int NVarInBadConss = SCIPvardataGetNVarInBadConss(vardata);
+   //       // if(NVarInBadConss==0){SCIPsetSolVal(relaxscip,) break;}
+   //       // else
+   //       // {
+   //       // SCIP_CALL(SCIPprintOrigProblem(relaxscip, AfterPreProcessing, "lp", FALSE));
+   //       // fprintf(varobjects,"%s \n",SCIPvarGetName(var));
+   //       for(int t=0;t<NVarInBadConss;t++)
+   //       {
+   //          sum += dualmultipliers[varids[t]];
+   //          // fprintf(varobjects,"{id = %d, dual = %f, sum = %f\t",varids[t], dualmultipliers[varids[t]],sum);
+   //       }
+   //       // fprintf(varobjects,"}\n\n");
+   //       SCIP_CALL(SCIPaddVarObj(relaxscip,var,sum));
+
+   //       // }
+         
+         
+   //    }
+
+   //    SCIPinfoMessage(relaxscip, TimeCollector, "\n finished changing the variable's weight after (sec) : %f\n", SCIPgetClockTime(relaxscip, totaliteration));
+      
+   //    SCIP_CALL(SCIPaddOrigObjoffset(relaxscip,-1*sumofduals));
+   //    //SCIP_CALL(SCIPprintOrigProblem(relaxscip, AfterPreProcessing, "lp", FALSE));
+   //    SCIPsetMessagehdlrQuiet(relaxscip, TRUE);
+   //    // fclose(AfterPreProcessing);
+
+   //    SCIP_CALL( SCIPtransformProb(relaxscip) );
+   //    SCIP_CALL( SCIPsolve(relaxscip) );
+   //    relaxval = SCIPgetPrimalbound(relaxscip);
+   //    //printf("\ndualbound %f \n",SCIPgetDualbound(relaxscip));
+   //    fprintf(lower,"%f\n",SCIPgetPrimalbound(relaxscip));
+   //    SCIPdebugMessage("relaxation bound = %e status = %d\n", relaxval, SCIPgetStatus(relaxscip));
+
+   //    /*store the highest lower bound*/      
+   //    if(solvals[nvars]<SCIPgetPrimalbound(relaxscip)){solvals[nvars]=SCIPgetPrimalbound(relaxscip);}
+   //    fprintf(variableinfo,"%f\n",solvals[nvars]);
+
+      
+
+   //    /*make sure we're not oscilating by adding a counter, which checks the absolute value between the difference of the previous few steps and make sure it's not the same. */
+   //    oscilator2=abs(solvals[nvars+1]-SCIPgetPrimalbound(relaxscip));
+   //    if(oscilator1==oscilator2){oscilatecounter++;}
+   //    else{oscilator1=oscilator2; oscilatecounter==0;}
+   //    //if(oscilatecounter==5){printf("repetition"); break;}
+   //    //printf("dprev.sol=%f, current=%f, difference %f, coutner=%d, ",solvals[nvars+1],SCIPgetPrimalbound(relaxscip), oscilator2, oscilatecounter);
+      
+   //    /*store the solution on the last entry of solvals, so we can compare it in the next round for repetitions*/
+   //    solvals[nvars+1]=SCIPgetPrimalbound(relaxscip);
+
+   //    /*breaking criteria for iterations*/
+   //    if(solvals[nvars]>forcompare){forcompare=solvals[nvars]; improvementcounter=0;}
+   //    else{improvementcounter++;}
+   //    //if(improvementcounter==10){break; fprintf(variableinfo,"%d\n",iter);}
+   //    printf("terminator %d",improvementcounter);
+
+   //    /*get the best solution*/   
+   //    SCIP_SOL* bestsol = SCIPgetBestSol(relaxscip) ;
+   //    SCIP_SOL** sols = SCIPgetSols(relaxscip);
+   //    int nsols = SCIPgetNSols(relaxscip);
+      
+   //    //fprintf(lower,"%d iteration \n",iter);
+   //    for(int n=0; n<nsols; n++)
+   //    {
+   //       //SCIP_CALL(SCIPprintSol(relaxscip,sols[n],lower,FALSE));
+   //    }
+      
+
+   //    /*text output*/
+   //    //SCIPinfoMessage(relaxscip, TimeCollector, "\n first iteration: problem solved after (sec) : %f\n", SCIPgetClockTime(relaxscip, totaliteration));
+   //    fprintf(solutions,"number of solutions %d, first iteration \t bound=%f, \t objsol=%f \n",nsols, SCIPgetPrimalbound(relaxscip),relaxval);
+   //    // SCIP_CALL(SCIPprintBestSol(relaxscip,solutions,FALSE));
+
+   //    /*store the solution in solvals so we can later export it to subgradient function*/
+   //    SCIP_Real lowerbound=0;
+   //    SCIPgetSolVals(relaxscip,bestsol,nvars,vars,solvals);
+   //    //SCIP_CALL(SCIPprintSol(relaxscip,bestsol,dual,FALSE));
+
+   //    SCIP_Real compare=0;
+   //    for (int v = 0; v<nvars; ++v)
+   //    {
+   //       compare += solvals[v]*weights[v]; 
+   //    }
+
+
+
+   //    //stepsize = (stepsize+iter)/double(iter+1); 
+   //    // fprintf(solutions, "\niteration %d\n",iter);
+   //    // fprintf(dual, "\niteration %d\n",iter);
+   //    // fprintf(variableinfo, "\niteration %d\n",iter);
+   //    // fprintf(varobjects, "\niteration %d\n",iter);
+
+   //    SCIP_CALL(SCIPaddOrigObjoffset(relaxscip,sumofduals));
+   //    // SCIP_CALL( SCIPfreeTransform(relaxscip) );
+   //    // SCIP_CALL( SCIPtransformProb(relaxscip) );
+
+   //    counter = 0;
+   //    int checker = 0;
+   //    for(int r=0; r<nSlotConss;++r)
+   //    {
+   //       id = badconss[r];
+   //       double ax=-1;
+   //       for(int s=counter;s<(counter+listnconsvars[r]);++s)
+   //       {
+   //          // printf("%s->",SCIPvarGetName(vars[listconsvarids[s]]));
+   //          ax+=SCIPgetSolVal(relaxscip,bestsol,vars[listconsvarids[s]]);
+   //          // fprintf(subgrad,"%s\t,%f\t, sum %f",SCIPvarGetName(vars[listconsvarids[s]]),SCIPgetSolVal(relaxscip,bestsol,vars[listconsvarids[s]]),ax);
+            
+   //       }
+         
+   //       counter += listnconsvars[r];
+   //       if(ax>0){checker++;}
+   //       subgradients[r]=ax;
+   //       // fprintf(subgrad, "\n subgrad = %f \t",subgradients[r]);
+         
+   //    }
+   //    /*breaking condition on finding a feasible solution*/
+   //    if(checker==0){printf("#*#*#*result found\n"); break;}
+
+   //    SCIP_CALL( SCIPfreeTransform(relaxscip) );
+   //    SCIP_CALL( SCIPtransformProb(relaxscip) );
    
       
 
       
-      for (int v = 0; v<nvars; ++v)
-      {
-         SCIP_VAR* var = vars[v];
+   //    for (int v = 0; v<nvars; ++v)
+   //    {
+   //       SCIP_VAR* var = vars[v];
          
-         SCIP_CALL(SCIPchgVarObj(relaxscip,var,weights[v]));       
+   //       SCIP_CALL(SCIPchgVarObj(relaxscip,var,weights[v]));       
          
-         // fprintf(variableinfo,"(%s,%f,%f)->%f\n",SCIPvarGetName(var),solvals[v],SCIPvarGetObj(var), weights[v]);
-         lowerbound += solvals[v]*weights[v]; 
-      }
-      // fprintf(dual,"dualbound = %f, lowerbound=%f, norm of subgrad %f\t",SCIPgetPrimalbound(relaxscip),lowerbound, getnorm(subgradients,nSlotConss,stepsize));
-      // fprintf(lower,"%f\n",lowerbound);
+   //       // fprintf(variableinfo,"(%s,%f,%f)->%f\n",SCIPvarGetName(var),solvals[v],SCIPvarGetObj(var), weights[v]);
+   //       lowerbound += solvals[v]*weights[v]; 
+   //    }
+   //    // fprintf(dual,"dualbound = %f, lowerbound=%f, norm of subgrad %f\t",SCIPgetPrimalbound(relaxscip),lowerbound, getnorm(subgradients,nSlotConss,stepsize));
+   //    // fprintf(lower,"%f\n",lowerbound);
 
-<<<<<<< HEAD
       
-      SCIP_Real difference = 3000000-SCIPgetPrimalbound(relaxscip);
-      if(improvementcounter<5){stepsize = 0.25*(difference)/(getnorm(subgradients,nSlotConss,stepsize)*getnorm(subgradients,nSlotConss,stepsize));}
-      else{stepsize = 0.1*(difference)/(getnorm(subgradients,nSlotConss,stepsize)*getnorm(subgradients,nSlotConss,stepsize));}
-      //fprintf(dual,"dualbound = %f, lowerbound=%f, norm of subgrad %f\t stepsize= %f \n" ,SCIPgetPrimalbound(relaxscip),lowerbound, getnorm(subgradients,nSlotConss,stepsize), stepsize);
-=======
-      // stepsize = (SCIPgetPrimalbound(relaxscip)-lowerbound)/getnorm(subgradients,nSlotConss,stepsize);
-      fprintf(dual,"dualbound = %f, lowerbound=%f, norm of subgrad %f\t stepsize= %f \n" ,SCIPgetPrimalbound(relaxscip),lowerbound, getnorm(subgradients,nSlotConss,stepsize), stepsize);
->>>>>>> 3d92d06a76cc6c4667871c4c3b4d0e3184fc9a3b
+   //    SCIP_Real difference = 1000-SCIPgetPrimalbound(relaxscip);
+   //    if(improvementcounter<5){stepsize = 0.25*(difference)/(getnorm(subgradients,nSlotConss,stepsize)*getnorm(subgradients,nSlotConss,stepsize));}
+   //    else{stepsize = 0.1*(difference)/(getnorm(subgradients,nSlotConss,stepsize)*getnorm(subgradients,nSlotConss,stepsize));}
+   //    //fprintf(dual,"dualbound = %f, lowerbound=%f, norm of subgrad %f\t stepsize= %f \n" ,SCIPgetPrimalbound(relaxscip),lowerbound, getnorm(subgradients,nSlotConss,stepsize), stepsize);
      
-      SCIP_CALL( SCIPfreeTransform(relaxscip) );
-      //fprintf(solutions, "lowerbound = %f \n ", lowerbound);
-      //SCIPinfoMessage(relaxscip, TimeCollector, "\n subgradients found after (sec) : %f\n, lowerbound = %f \n", SCIPgetClockTime(relaxscip, varslottime),lowerbound);
+   //    SCIP_CALL( SCIPfreeTransform(relaxscip) );
+   //    //fprintf(solutions, "lowerbound = %f \n ", lowerbound);
+   //    //SCIPinfoMessage(relaxscip, TimeCollector, "\n subgradients found after (sec) : %f\n, lowerbound = %f \n", SCIPgetClockTime(relaxscip, varslottime),lowerbound);
       
-      //add back the sum of the duals we subtracted from the main obj function
+   //    //add back the sum of the duals we subtracted from the main obj function
 
-      int sum=0;
-      sumofduals = 0;
+   //    int sum=0;
+   //    sumofduals = 0;
 
-      for(int r=0; r<nSlotConss;++r)
-      { 
-         dualmultipliers[r] += subgradients[r]*stepsize;
-         if(dualmultipliers[r]<0){dualmultipliers[r]=0;}
+   //    for(int r=0; r<nSlotConss;++r)
+   //    { 
+   //       dualmultipliers[r] += subgradients[r]*stepsize;
+   //       if(dualmultipliers[r]<0){dualmultipliers[r]=0;}
          
-         sumofduals+=dualmultipliers[r];
-<<<<<<< HEAD
-         //fprintf(dual," then dual = %f step size %f, subgradient %f \n",dualmultipliers[r], stepsize,subgradients[r]);
-=======
-         fprintf(dual," then dual = %f step size %f, subgradient %f \n",dualmultipliers[r], stepsize,subgradients[r]);
->>>>>>> 3d92d06a76cc6c4667871c4c3b4d0e3184fc9a3b
-      }
-      // sumofduals=sum;
-      // fprintf(dual,"iteration %d, sumofduals=%f\n",iter, sumofduals);
-      SCIPinfoMessage(relaxscip, TimeCollector, "%f\n", SCIPgetClockTime(relaxscip, totaliteration));
-      // if(checker==0){printf("solution found in %d iterations\n",iter); break;}
-   }
+   //       sumofduals+=dualmultipliers[r];
+   //       //fprintf(dual," then dual = %f step size %f, subgradient %f \n",dualmultipliers[r], stepsize,subgradients[r]);
+   //    }
+   //    // sumofduals=sum;
+   //    // fprintf(dual,"iteration %d, sumofduals=%f\n",iter, sumofduals);
+   //    SCIPinfoMessage(relaxscip, TimeCollector, "%f\n", SCIPgetClockTime(relaxscip, totaliteration));
+   //    // if(checker==0){printf("solution found in %d iterations\n",iter); break;}
+   // }
    SCIPfreeTransform(relaxscip);
    fclose(variableinfo);
    fclose(dual);

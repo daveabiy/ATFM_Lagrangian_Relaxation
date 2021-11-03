@@ -251,9 +251,11 @@ SCIP_RETCODE SCIPcreateprobdata
          SCIP_VAR* varx = (*varbuffers)[j];
          int varbufindex = SCIPvarGetIndex(varx);
          assert(varbufindex != NULL);
-         listconsvarids[counter]=varbufindex;
+         (&listconsvarids)[counter]=varbufindex;
          counter++;
+         printf("(%d,%d) \t",counter,(&listnconsvars)[counter]);
       }
+      printf("\n");
    }
 
    // counter=0;
