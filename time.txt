@@ -1,2 +1,2 @@
 
- row and column identified in (sec) : 0.000100
+ row and column identified in (sec) : 0.000090
