@@ -326,11 +326,17 @@ SCIP_DECL_RELAXINIT(relaxInitlagr)
    SCIP_Real forcompare = -1000000000000000000;
    SCIP_CALL(SCIPstartClock(relaxscip,totaliteration)); 
 
-   SCIP_Real* feasol;
+   int* feasol;
    SCIP_CALL(SCIPallocBufferArray(relaxscip,&feasol,nvars));               //will containt a feasible solution for our problem.
    for(int v=0;v<nvars;v++)
    {
       feasol[v]=-1;  //we assign initial values equal to -1, signifying that the variable's value hasn't been decided yet.
+   }
+
+   for(int v=0;v<nvars;v++)
+   {
+      printf(" %d ",feasol[v]);
+
    }
 
    int* nvarsingoodconss;
