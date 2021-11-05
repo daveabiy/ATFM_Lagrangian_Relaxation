@@ -23,6 +23,8 @@ struct SCIP_ProbData
    int                  allnconsvars;
    int*                 listnconsvars;
    int*                 listconsvarids;
+   int*                 increasingorder;
+   
 
 };
 
@@ -42,6 +44,12 @@ int* SCIPlistconsvarids(
 SCIP_ProbData* probdata
 ){
     return probdata->listconsvarids;
+ }
+
+int* SCIPlistincreasing(
+SCIP_ProbData* probdata
+){
+    return probdata->increasingorder;
  }
 
 SCIP_CONS** SCIPgetSlotConss(
@@ -231,7 +239,7 @@ SCIP_RETCODE SCIPcreateprobdata
    {
       (*varbuffers)[v] =vars[v];
    }
-
+   printf("all = %d\n",allnconsvars);
    
    counter=0;
    for (int r = 0; r < nSlotConss; ++r)
@@ -246,6 +254,7 @@ SCIP_RETCODE SCIPcreateprobdata
       if (!success){
       abort(); }
       listnconsvars[r] = nconsvars;
+      printf(" %d ",listnconsvars[r]);
       for (int j = 0; j < nconsvars; ++j)                                            /* (8) */
       {
          SCIP_VAR* varx = (*varbuffers)[j];
@@ -255,7 +264,35 @@ SCIP_RETCODE SCIPcreateprobdata
          counter++;
       }
    }
+   printf("\n");
+   int* increasingorder; //example {2,4,6,9,12,...}
+   SCIP_CALL(SCIPallocBufferArray(relaxscip,&increasingorder,nSlotConss));
+   increasingorder[0] = listnconsvars[0]; //listnconsvars[0];
+   for(int r=1; r<nSlotConss;r++)
+   {
+      increasingorder[r]=listnconsvars[r]+increasingorder[r-1];
+      // printf(" %d ",increasingorder[r]);
+   }
 
+   for(int r=0; r<nSlotConss;r++)
+   {
+      for (int p = increasingorder[r]-listnconsvars[r]; p < increasingorder[r]; p++)
+      {
+         printf("%d ",listconsvarids[p]);
+      }
+      printf("\n");
+   }
+   
+   // for(int s=0;s<allnconsvars;s++)
+   // {
+   //    for(int p=2-NVarInBadConss; p<increasingorder[varids[t]]; ++p)
+   //    {
+   //       printf(" %d ",p);
+   //       // printf("%s,",SCIPvarGetName(SCIPgetVars(relaxscip)[listconsvarids[s]]));
+   //    }
+   // }
+
+   
    // counter=0;
    // for(int r=0; r<nSlotConss;++r)
    // {
@@ -330,6 +367,7 @@ SCIP_RETCODE SCIPcreateprobdata
    (*probdata)->allnconsvars= allnconsvars;  //sum of all nconsvars;
    (*probdata)->listnconsvars = listnconsvars;
    (*probdata)->listconsvarids = listconsvarids;
+   (*probdata)->increasingorder = increasingorder;
    return SCIP_OKAY;
 }
 

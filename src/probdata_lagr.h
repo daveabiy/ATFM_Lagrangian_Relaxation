@@ -53,6 +53,10 @@ int* SCIPlistconsvarids(
 SCIP_ProbData* probdata
 );
 
+int* SCIPlistincreasing(
+SCIP_ProbData* probdata
+);
+
 SCIP_CONS** SCIPgetSlotConss(
 SCIP_ProbData* probdata
     );
@@ -67,6 +71,7 @@ SCIP_RETCODE scipgetsolutions(
 int SCIPgetNSlotConss(
 SCIP_ProbData* probdata
     );
+
 
 /* here we create the probdata, which will be called for storage of values to the data*/
 SCIP_RETCODE probdataCreate(

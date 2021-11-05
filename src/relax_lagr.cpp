@@ -157,14 +157,9 @@ SCIP_DECL_RELAXINIT(relaxInitlagr)
    int allnconsvars = SCIPgetallnconsvars(probdata);    //sum of all nconsvars, used for creating later on an array to collect the list of varids in each row
    int* listnconsvars = SCIPlistnconsvars(probdata);
    int* listconsvarids = SCIPlistconsvarids(probdata);
+   int* increasingorder = SCIPlistincreasing(probdata);
 
-   int* increasingorder; //example {2,4,6,9,12,...}
-   SCIP_CALL(SCIPallocBufferArray(relaxscip,&increasingorder,nSlotConss));
-   increasingorder[0] = listnconsvars[0];
-   for(int r=1; r<nSlotConss;r++)
-   {
-      increasingorder[r]=listnconsvars[r]+increasingorder[r-1];
-   }
+
    /* we then create the vardata function for each variable, to see at which constraint the variable is found*/
    FILE* TimeCollector;
    TimeCollector = fopen("time.txt","w");
@@ -174,7 +169,6 @@ SCIP_DECL_RELAXINIT(relaxInitlagr)
 
    SCIP_CLOCK* totaliteration;                 //to help us record the time
    SCIP_CALL( SCIPcreateClock(relaxscip, &totaliteration) );                     //* start time counting*  
-   
 
 
 
@@ -236,7 +230,7 @@ SCIP_DECL_RELAXINIT(relaxInitlagr)
       for(int t=0;t<NVarInBadConss;t++)
       {
          varids[t]=consids[t];
-         printf("%d \t",varids[t]);
+         // printf("%d \t",varids[t]);
       }
       // printf("\n");
    //    // vardata=SCIPvarGetData(var);
@@ -333,11 +327,13 @@ SCIP_DECL_RELAXINIT(relaxInitlagr)
       feasol[v]=-1;  //we assign initial values equal to -1, signifying that the variable's value hasn't been decided yet.
    }
 
-   for(int v=0;v<nvars;v++)
-   {
-      printf(" %d ",feasol[v]);
+   // for(int v=0;v<nvars;v++)
+   // {
+      // printf(" %d ",feasol[v]);
 
-   }
+   // }
+
+   
 
    int* nvarsingoodconss;
    SCIP_CALL(SCIPallocBufferArray(relaxscip,&nvarsingoodconss,SCIPgetNConss(relaxscip)));      //will contain {9,9,9,9,9,9} for the 6f4s problem.
@@ -364,14 +360,14 @@ SCIP_DECL_RELAXINIT(relaxInitlagr)
       SCIP_CALL(SCIPgetConsNVars(relaxscip, cons, &nconsvars, &valid));
       SCIP_CALL(SCIPgetConsVars(relaxscip, cons, VARSinsidegoodconss, nconsvars, &valid));
       if (!valid){abort(); }
-      //printf("\n %s\t",SCIPconsGetName(cons));
+      printf("\n %s\n",SCIPconsGetName(cons));
       for (int j = 0; j < nconsvars; ++j)                                            /* (8) */
       {
          SCIP_VAR* varx = (VARSinsidegoodconss)[j];
-         //printf("%s\t",SCIPvarGetName(varx));
+         printf("%s\t",SCIPvarGetName(varx));
          int varbufindex = SCIPvarGetIndex(varx);  //get the index, which will be used in assigning values to the feassol.
          assert(varbufindex != NULL);
-         //printf("%d\t",varbufindex);
+         // printf("%d\t",varbufindex);
 
          
 
@@ -389,17 +385,18 @@ SCIP_DECL_RELAXINIT(relaxInitlagr)
             int* varids = SCIPvardataGetvarids(vardata); 
             assert(varids=!NULL);
             int NVarInBadConss = SCIPvardataGetNVarInBadConss(vardata);
-            //printf("nvarincons = %d\t",NVarInBadConss);
+            printf("nvarincons = %d\t",NVarInBadConss);
+            
             for(int t=0;t<NVarInBadConss;t++)
             {
-               printf("%d \n",varids[t]);
-               //varids[t] gives the constraint address. There we still would like to find out which variables are found.
-               for(int p=increasingorder[varids[t]]-NVarInBadConss; p<increasingorder[varids[t]]; ++p)
+               printf("%d \t",varids[t]);
+               // varids[t] gives the constraint address. There we still would like to find out which variables are found.
+               for(int p=increasingorder[varids[t]]-listnconsvars[varids[t]]; p<increasingorder[varids[t]]; ++p)
                {
-                  
+
                   if(SCIPvarGetIndex(vars[listconsvarids[p]])!=varbufindex)
                   {
-                     // printf("var = %s\t",SCIPvarGetName(vars[listconsvarids[p]]));
+                     printf("var = %s\t",SCIPvarGetName(vars[listconsvarids[p]]));
                      if(feasol[listconsvarids[p]]==-1)
                      {
                         feasol[listconsvarids[p]]=0;
@@ -407,11 +404,11 @@ SCIP_DECL_RELAXINIT(relaxInitlagr)
                   }
                }
             }
-            printf("\n");
+         //    printf("\n");
          }
 
                
-         printf("(%s,%d,%f)\n",SCIPvarGetName(varx), varbufindex,feasol[varbufindex]);
+         printf("(%s,%d,%d)\n",SCIPvarGetName(varx), varbufindex,feasol[varbufindex]);
 
 
          
