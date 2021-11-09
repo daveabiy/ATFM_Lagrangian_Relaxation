@@ -176,6 +176,8 @@ SCIP_RETCODE SCIPcreateprobdata
     int**                   badconss
 )
 {
+   FILE* prob;
+   prob = fopen("probdata.txt","wr");
    int nconss = SCIPgetNConss(relaxscip);
    int nvars = SCIPgetNVars(relaxscip);
    int nSlotConss = 0;
@@ -189,7 +191,7 @@ SCIP_RETCODE SCIPcreateprobdata
          ++nSlotConss;  
       }
    }
-   printf("%d nslot conss",nSlotConss);
+   fprintf(prob,"%d nslot conss \n",nSlotConss);
 
    int allnconsvars=0;
    int nconsvars=0;
@@ -239,7 +241,11 @@ SCIP_RETCODE SCIPcreateprobdata
    {
       (*varbuffers)[v] =vars[v];
    }
-   printf("all = %d\n",allnconsvars);
+   // for (int v = 0; v < nvars; v++)
+   // {
+   //    fprintf(prob,"(%s %d)\t", SCIPvarGetName(vars[v]), SCIPvarGetIndex(vars[v]));
+   // }
+   fprintf(prob,"all = %d\n",allnconsvars);
    
    counter=0;
    for (int r = 0; r < nSlotConss; ++r)
@@ -254,7 +260,7 @@ SCIP_RETCODE SCIPcreateprobdata
       if (!success){
       abort(); }
       listnconsvars[r] = nconsvars;
-      printf(" %d ",listnconsvars[r]);
+      fprintf(prob," %d ",listnconsvars[r]);
       for (int j = 0; j < nconsvars; ++j)                                            /* (8) */
       {
          SCIP_VAR* varx = (*varbuffers)[j];
@@ -264,23 +270,29 @@ SCIP_RETCODE SCIPcreateprobdata
          counter++;
       }
    }
-   printf("\n");
+   
    int* increasingorder; //example {2,4,6,9,12,...}
    SCIP_CALL(SCIPallocBufferArray(relaxscip,&increasingorder,nSlotConss));
    increasingorder[0] = listnconsvars[0]; //listnconsvars[0];
    for(int r=1; r<nSlotConss;r++)
    {
       increasingorder[r]=listnconsvars[r]+increasingorder[r-1];
-      // printf(" %d ",increasingorder[r]);
+
+   }
+   fprintf(prob,"\n");
+   //printing to prob.txt
+   for(int r=0; r<nSlotConss;r++)
+   {
+      fprintf(prob," %d ",increasingorder[r]);
    }
 
    for(int r=0; r<nSlotConss;r++)
    {
       for (int p = increasingorder[r]-listnconsvars[r]; p < increasingorder[r]; p++)
       {
-         printf("%d ",listconsvarids[p]);
+         fprintf(prob,"%s ",SCIPvarGetName(vars[listconsvarids[p]]));
       }
-      printf("\n");
+      fprintf(prob,"\n");
    }
    
    // for(int s=0;s<allnconsvars;s++)
@@ -360,7 +372,7 @@ SCIP_RETCODE SCIPcreateprobdata
    // //    // printf("%d\n->",counter);
    // }
 
-
+   fclose(prob);
 
    SCIP_CALL(SCIPallocMemory(relaxscip,probdata));
    (*probdata)->nSlotConss = nSlotConss;

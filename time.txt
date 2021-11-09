@@ -1,2 +1,67 @@
 
- row and column identified in (sec) : 0.000252
+ row and column identified in (sec) : 0.000162
+
+ finished changing the variable's weight after (sec) : 0.000941
+0.006116
+
+ finished changing the variable's weight after (sec) : 0.006164
+0.020437
+
+ finished changing the variable's weight after (sec) : 0.020603
+0.029869
+
+ finished changing the variable's weight after (sec) : 0.030062
+0.052249
+
+ finished changing the variable's weight after (sec) : 0.052727
+0.083780
+
+ finished changing the variable's weight after (sec) : 0.084110
+0.100559
+
+ finished changing the variable's weight after (sec) : 0.100606
+0.134207
+
+ finished changing the variable's weight after (sec) : 0.134376
+0.170888
+
+ finished changing the variable's weight after (sec) : 0.170987
+0.189907
+
+ finished changing the variable's weight after (sec) : 0.190397
+0.214879
+
+ finished changing the variable's weight after (sec) : 0.215035
+0.248610
+
+ finished changing the variable's weight after (sec) : 0.249024
+0.276051
+
+ finished changing the variable's weight after (sec) : 0.276489
+0.305234
+
+ finished changing the variable's weight after (sec) : 0.305363
+0.331501
+
+ finished changing the variable's weight after (sec) : 0.331629
+0.365271
+
+ finished changing the variable's weight after (sec) : 0.365548
+0.392237
+
+ finished changing the variable's weight after (sec) : 0.392345
+0.416936
+
+ finished changing the variable's weight after (sec) : 0.417094
+0.448937
+
+ finished changing the variable's weight after (sec) : 0.449053
+0.480631
+
+ finished changing the variable's weight after (sec) : 0.481091
+0.520802
+
+ finished changing the variable's weight after (sec) : 0.520921
+0.540580
+
+ finished changing the variable's weight after (sec) : 0.540629
