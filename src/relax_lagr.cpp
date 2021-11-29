@@ -62,9 +62,9 @@ struct SCIP_RelaxData
    SCIP_SOL* sol;         /**current solution(working solution)*/
    SCIP_VARDATA* vardata;
    SCIP_CONSDATA* consdata;
-   SCIP_Real* bestsolvals;
-   SCIP_Real* feasiblesol;
-   SCIP_Real* upperbound;
+   int* bestsolvals;
+   int* feasiblesol;
+   SCIP_Real* mylowerbound;
 };
 
 struct SCIP_VarData
@@ -866,14 +866,14 @@ SCIP_DECL_RELAXEXEC(relaxExeclagr)
 
 
 
-   // /*******************************************************************************************************/
-   // /* The reformulation of the problem can be written as follows                                          */
-   // //*>>>>>>>>>>>>>>>>>> min sum { (w[i]+sum{dual[j]})}x[i]-sum{dual[r]} <<<<<<<<<<<<                     */
-   // /*where i is nvars, j is NVarInBadConss, and r is nSlotConss for our case *******************************/
-   // /****************************************************************************************************************/
-   // /* The following function will add the following to the obj(weight) of the variable,                            */
-   // //*  the obj(weight) of var + the sum of the dualmultipliers of bad constraints which contains this variable    */
-   // /****************************************************************************************************************/
+   /*******************************************************************************************************/
+   /* The reformulation of the problem can be written as follows                                          */
+   //*>>>>>>>>>>>>>>>>>> min sum { (w[i]+sum{dual[j]})}x[i]-sum{dual[r]} <<<<<<<<<<<<                     */
+   /*where i is nvars, j is NVarInBadConss, and r is nSlotConss for our case *******************************/
+   /****************************************************************************************************************/
+   /* The following function will add the following to the obj(weight) of the variable,                            */
+   //*  the obj(weight) of var + the sum of the dualmultipliers of bad constraints which contains this variable    */
+   /****************************************************************************************************************/
    
  
 
@@ -935,7 +935,7 @@ SCIP_DECL_RELAXEXEC(relaxExeclagr)
       SCIP_CONS* cons = SCIPgetConss(relaxscip)[r];  
       if(SCIPconsGetLhs(relaxscip,cons,&valid)==1)
       {
-         printf(" yes %s ",SCIPconsGetName(cons));
+         //printf(" yes %s ",SCIPconsGetName(cons));
          SCIP_CALL(SCIPgetConsNVars(relaxscip, cons, &nconsvars, &valid));
          SCIP_CALL(SCIPgetConsVars(relaxscip, cons, VARSinsidegoodconss, nconsvars, &valid));
          if (!valid){abort(); }
@@ -963,26 +963,34 @@ SCIP_DECL_RELAXEXEC(relaxExeclagr)
                assert(varids=!NULL);
                int NVarInBadConss = SCIPvardataGetNVarInBadConss(vardata);
                fprintf(solutions,"nvarincons = %d\t",NVarInBadConss);
-               
-               for(int t=0;t<NVarInBadConss;t++)
-               {
-         
-                  // fprintf(solutions,"(sid=%d, order=%d, nconsvars=%d,%d) \t",varids[t],increasingorder[varids[t]],listnconsvars[varids[t]],increasingorder[increasingorder[varids[t]]]);
-                  
-                  // varids[t] gives the constraint address. There we still would like to find out which variables are found.
-                  for(int p=increasingorder[varids[t]]-listnconsvars[varids[t]]; p<increasingorder[varids[t]]; ++p)
-                  {
 
-                     if(SCIPvarGetIndex(vars[listconsvarids[p]])!=varbufindex)
+               if(NVarInBadConss==0)
+               {
+                  feasol[varbufindex]=1;
+               }
+               else
+               {
+                  for(int t=0;t<NVarInBadConss;t++)
+                  {
+            
+                     // fprintf(solutions,"(sid=%d, order=%d, nconsvars=%d,%d) \t",varids[t],increasingorder[varids[t]],listnconsvars[varids[t]],increasingorder[increasingorder[varids[t]]]);
+                     
+                     // varids[t] gives the constraint address. There we still would like to find out which variables are found.
+                     for(int p=increasingorder[varids[t]]-listnconsvars[varids[t]]; p<increasingorder[varids[t]]; ++p)
                      {
-                        fprintf(solutions,"var = %s\t",SCIPvarGetName(vars[listconsvarids[p]]));
-                        if(feasol[listconsvarids[p]]==-1)
+
+                        if(SCIPvarGetIndex(vars[listconsvarids[p]])!=varbufindex)
                         {
-                           feasol[listconsvarids[p]]=0;
+                           fprintf(solutions,"var = %s\t",SCIPvarGetName(vars[listconsvarids[p]]));
+                           if(feasol[listconsvarids[p]]==-1)
+                           {
+                              feasol[listconsvarids[p]]=0;
+                           }
                         }
                      }
-                  }
+                  }  
                }
+               
                fprintf(solutions,"\n");
             }
 
@@ -1004,6 +1012,8 @@ SCIP_DECL_RELAXEXEC(relaxExeclagr)
    for(int v=0;v<nvars;v++)
    {
       SCIP_VAR* var = SCIPgetVars(scip)[v];
+      
+      if(feasol[v]==-1){feasol[v]=1;}
       fprintf(solutions," (%s %f weight %f) \n ", SCIPvarGetName(vars[v]),feasol[v], weights[v]);
       upperbound+=(feasol[v]*SCIPvarGetObj(vars[v]));
       // SCIPsetSolVal(scip,relaxdata->sol,var,feasol[v]);
@@ -1046,7 +1056,7 @@ SCIP_DECL_RELAXEXEC(relaxExeclagr)
          
       }
 
-      SCIPinfoMessage(relaxscip, TimeCollector, "\n finished changing the variable's weight after (sec) : %f\n", SCIPgetClockTime(relaxscip, totaliteration));
+   //    SCIPinfoMessage(relaxscip, TimeCollector, "\n finished changing the variable's weight after (sec) : %f\n", SCIPgetClockTime(relaxscip, totaliteration));
       
       SCIP_CALL(SCIPaddOrigObjoffset(relaxscip,-1*sumofduals));
       //SCIP_CALL(SCIPprintOrigProblem(relaxscip, AfterPreProcessing, "lp", FALSE));
@@ -1160,8 +1170,8 @@ SCIP_DECL_RELAXEXEC(relaxExeclagr)
          // fprintf(variableinfo,"(%s,%f,%f)->%f\n",SCIPvarGetName(var),solvals[v],SCIPvarGetObj(var), weights[v]);
          lowerbound += solvals[v]*weights[v]; 
       }
-      // fprintf(dual,"dualbound = %f, lowerbound=%f, norm of subgrad %f\t",SCIPgetPrimalbound(relaxscip),lowerbound, getnorm(subgradients,nSlotConss,stepsize));
-      // fprintf(lower,"%f\n",lowerbound);
+      fprintf(dual,"dualbound = %f, lowerbound=%f, norm of subgrad %f\t",SCIPgetPrimalbound(relaxscip),lowerbound, getnorm(subgradients,nSlotConss,stepsize));
+      fprintf(lower,"hi %f\n",lowerbound);
 
       
       SCIP_Real difference = 1500000-SCIPgetPrimalbound(relaxscip);

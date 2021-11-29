@@ -53,8 +53,8 @@ SCIP_RETCODE runShell(
    SCIP_CALL( SCIPincludeRelaxlagrangian(scip) );
 
    /* we disable the presolve for the generation of the columns */
-   // SCIP_CALL( SCIPsetIntParam(scip,"presolving/maxrestarts",0) );
-   // SCIP_CALL( SCIPsetIntParam(scip,"presolving/maxrounds",0));
+   SCIP_CALL( SCIPsetIntParam(scip,"presolving/maxrestarts",0) );
+   SCIP_CALL( SCIPsetIntParam(scip,"presolving/maxrounds",0));
 
 
    /**********************************
