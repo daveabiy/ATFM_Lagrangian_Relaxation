@@ -584,14 +584,14 @@ SCIP_DECL_RELAXINIT(relaxInitlagr)
    //       // fprintf(variableinfo,"(%s,%f,%f)->%f\n",SCIPvarGetName(var),solvals[v],SCIPvarGetObj(var), weights[v]);
    //       lowerbound += solvals[v]*weights[v]; 
    //    }
-   //    // fprintf(dual,"dualbound = %f, lowerbound=%f, norm of subgrad %f\t",SCIPgetPrimalbound(relaxscip),lowerbound, getnorm(subgradients,nSlotConss,stepsize));
+   //    // fprintf(dual,"dualbound = %f, lowerbound=%f, norm of subgrad %f\t",SCIPgetPrimalbound(relaxscip),lowerbound, getnorm(subgradients,nSlotConss));
    //    // fprintf(lower,"%f\n",lowerbound);
 
       
    //    SCIP_Real difference = 1000-SCIPgetPrimalbound(relaxscip);
-   //    if(improvementcounter<5){stepsize = 0.25*(difference)/(getnorm(subgradients,nSlotConss,stepsize)*getnorm(subgradients,nSlotConss,stepsize));}
-   //    else{stepsize = 0.1*(difference)/(getnorm(subgradients,nSlotConss,stepsize)*getnorm(subgradients,nSlotConss,stepsize));}
-   //    //fprintf(dual,"dualbound = %f, lowerbound=%f, norm of subgrad %f\t stepsize= %f \n" ,SCIPgetPrimalbound(relaxscip),lowerbound, getnorm(subgradients,nSlotConss,stepsize), stepsize);
+   //    if(improvementcounter<5){stepsize = 0.25*(difference)/(getnorm(subgradients,nSlotConss,stepsize)*getnorm(subgradients,nSlotConss));}
+   //    else{stepsize = 0.1*(difference)/(getnorm(subgradients,nSlotConss)*getnorm(subgradients,nSlotConss));}
+   //    //fprintf(dual,"dualbound = %f, lowerbound=%f, norm of subgrad %f\t = %f \n" ,SCIPgetPrimalbound(relaxscip),lowerbound, getnorm(subgradients,nSlotConss), stepsize);
      
    //    SCIP_CALL( SCIPfreeTransform(relaxscip) );
    //    //fprintf(solutions, "lowerbound = %f \n ", lowerbound);
@@ -979,7 +979,7 @@ SCIP_DECL_RELAXEXEC(relaxExeclagr)
                      for(int p=increasingorder[varids[t]]-listnconsvars[varids[t]]; p<increasingorder[varids[t]]; ++p)
                      {
 
-                        if(SCIPvarGetIndex(vars[listconsvarids[p]])!=varbufindex)
+                        if(SCIPvarGetIndex(vars[listconsvarids[p]])!=varbufindex)//making sure we are not working on the same variable
                         {
                            fprintf(solutions,"var = %s\t",SCIPvarGetName(vars[listconsvarids[p]]));
                            if(feasol[listconsvarids[p]]==-1)
@@ -1024,7 +1024,7 @@ SCIP_DECL_RELAXEXEC(relaxExeclagr)
 
 
    SCIP_Real change=0;//for saving the dual solution of previous. 
-   int maxiter=130;
+   int maxiter=2000;
    int stopping = 0;
    for(int iter=1;iter<=maxiter;iter++)
    {
@@ -1067,7 +1067,7 @@ SCIP_DECL_RELAXEXEC(relaxExeclagr)
       SCIP_CALL( SCIPsolve(relaxscip) );
       // relaxval = SCIPgetPrimalbound(relaxscip);
       //printf("\ndualbound %f \n",SCIPgetDualbound(relaxscip));
-      fprintf(lower,"%f\n",SCIPgetPrimalbound(relaxscip));
+      fprintf(lower,"%f\t",SCIPgetPrimalbound(relaxscip));
       // SCIPdebugMessage("relaxation bound = %e status = %d\n", relaxval, SCIPgetStatus(relaxscip));
 
       /*store the highest lower bound*/      
@@ -1091,6 +1091,7 @@ SCIP_DECL_RELAXEXEC(relaxExeclagr)
       else{improvementcounter++;}
       //if(improvementcounter==10){break; fprintf(variableinfo,"%d\n",iter);}
       printf("terminator %d",improvementcounter);
+      if(improvementcounter==50){break;}
 
       /*get the best solution*/   
       SCIP_SOL* bestsol = SCIPgetBestSol(relaxscip) ;
@@ -1170,8 +1171,9 @@ SCIP_DECL_RELAXEXEC(relaxExeclagr)
          // fprintf(variableinfo,"(%s,%f,%f)->%f\n",SCIPvarGetName(var),solvals[v],SCIPvarGetObj(var), weights[v]);
          lowerbound += solvals[v]*weights[v]; 
       }
-      fprintf(dual,"dualbound = %f, lowerbound=%f, norm of subgrad %f\t",SCIPgetPrimalbound(relaxscip),lowerbound, getnorm(subgradients,nSlotConss,stepsize));
-      fprintf(lower,"hi %f\n",lowerbound);
+      fprintf(dual,"dualbound = %f, lowerbound=%f, norm of subgrad %f\t",SCIPgetPrimalbound(relaxscip),lowerbound, getnorm(subgradients,nSlotConss));
+      fprintf(lower,"\t %f",lowerbound);
+
 
       
       SCIP_Real difference = 1500000-SCIPgetPrimalbound(relaxscip);
@@ -1180,16 +1182,21 @@ SCIP_DECL_RELAXEXEC(relaxExeclagr)
 
       // if(difference>1)
       // {
-      //    if(improvementcounter<5){stepsize = -2*(difference)/(getnorm(subgradients,nSlotConss,stepsize)*getnorm(subgradients,nSlotConss,stepsize));}
-      //    else{stepsize =-1*(difference)/(getnorm(subgradients,nSlotConss,stepsize)*getnorm(subgradients,nSlotConss,stepsize));}
+      //    if(improvementcounter<5){stepsize = -2*(difference)/(getnorm(subgradients,nSlotConss)*getnorm(subgradients,nSlotConss));}
+      //    else{stepsize =-1*(difference)/(getnorm(subgradients,nSlotConss)*getnorm(subgradients,nSlotConss));}
       // }
       // else{stepsize=1;}
       if(progress<0.1){stepsize=stepsize/iter; stopping++;}
-      stepsize = 1;
+
+
+      if(iter<3*int(maxiter/4)){stepsize = 75;}
+      else if(3*int(maxiter/4)<=iter<=4*int(maxiter/5)){stepsize=30;}
+      else{stepsize=1;}
       if(stopping==3){ break;}
-      fprintf(dual,"dualbound = %f, lowerbound=%f, norm of subgrad %f\t stepsize= %f \n" ,SCIPgetPrimalbound(relaxscip),lowerbound, getnorm(subgradients,nSlotConss,stepsize), stepsize);
+      fprintf(dual,"dualbound = %f, lowerbound=%f, norm of subgrad %f\t stepsize= %f \n" ,SCIPgetPrimalbound(relaxscip),lowerbound, getnorm(subgradients,nSlotConss), stepsize);
       change = SCIPgetPrimalbound(relaxscip);
       fprintf(variableinfo,"%f\n",solvals[nvars]);
+      fprintf(lower,"\t norm=%f\n",getnorm(subgradients,nSlotConss));
       SCIP_CALL( SCIPfreeTransform(relaxscip) );
       // fprintf(solutions, "lowerbound = %f \n ", lowerbound);
       //SCIPinfoMessage(relaxscip, TimeCollector, "\n subgradients found after (sec) : %f\n, lowerbound = %f \n", SCIPgetClockTime(relaxscip, varslottime),lowerbound);

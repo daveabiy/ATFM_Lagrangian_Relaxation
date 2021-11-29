@@ -47,7 +47,7 @@ int* SCIPlistnconsvars(
 SCIP_ProbData* probdata
 );
 
-SCIP_Real getnorm(SCIP_Real* array, int sizeofarray, SCIP_Real stepsize);
+SCIP_Real getnorm(SCIP_Real* array, int sizeofarray);
 
 int* SCIPlistconsvarids(
 SCIP_ProbData* probdata

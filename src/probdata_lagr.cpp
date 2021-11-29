@@ -753,7 +753,7 @@ SCIP_RETCODE scipgetsolutions(SCIP* scip, SCIP_VAR** vars, SCIP_Real** solvals, 
    fclose(problemstate);
 }
 
-SCIP_Real getnorm(SCIP_Real* array, int sizeofarray, SCIP_Real stepsize)
+SCIP_Real getnorm(SCIP_Real* array, int sizeofarray)
 {
    SCIP_Real norm;
    for(int r=0; r<sizeofarray;++r)
