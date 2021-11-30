@@ -701,8 +701,8 @@ SCIP_DECL_RELAXEXEC(relaxExeclagr)
    int id;
 
 
-   // *lowerbound = -SCIPinfinity(scip);
-   // *result = SCIP_DIDNOTRUN;
+   *lowerbound = -SCIPinfinity(scip);
+   *result = SCIP_DIDNOTRUN;
 
    /* we can only run if none of the present constraints expect their variables to be binary or integer during transformation */
    conss = SCIPgetConss(scip);
@@ -1111,7 +1111,7 @@ SCIP_DECL_RELAXEXEC(relaxExeclagr)
       // SCIP_CALL(SCIPprintBestSol(relaxscip,solutions,FALSE));
 
       /*store the solution in solvals so we can later export it to subgradient function*/
-      SCIP_Real lowerbound=0;
+      *lowerbound=0;
       SCIPgetSolVals(relaxscip,bestsol,nvars,vars,solvals);
       //SCIP_CALL(SCIPprintSol(relaxscip,bestsol,dual,FALSE));
 
@@ -1169,10 +1169,10 @@ SCIP_DECL_RELAXEXEC(relaxExeclagr)
          SCIP_CALL(SCIPchgVarObj(relaxscip,var,weights[v]));       
          
          // fprintf(variableinfo,"(%s,%f,%f)->%f\n",SCIPvarGetName(var),solvals[v],SCIPvarGetObj(var), weights[v]);
-         lowerbound += solvals[v]*weights[v]; 
+         *lowerbound += solvals[v]*weights[v]; 
       }
-      fprintf(dual,"dualbound = %f, lowerbound=%f, norm of subgrad %f\t",SCIPgetPrimalbound(relaxscip),lowerbound, getnorm(subgradients,nSlotConss));
-      fprintf(lower,"\t %f",lowerbound);
+      fprintf(dual,"dualbound = %f, lowerbound=%f, norm of subgrad %f\t",SCIPgetPrimalbound(relaxscip),&lowerbound, getnorm(subgradients,nSlotConss));
+      fprintf(lower,"\t %f",&lowerbound);
 
 
       
@@ -1187,19 +1187,19 @@ SCIP_DECL_RELAXEXEC(relaxExeclagr)
       // }
       // else{stepsize=1;}
       if(progress<0.1){stepsize=stepsize/iter; stopping++;}
-      stepsize = 1;
+      stepsize = 103.98198985280004;
 
       // if(iter<2*int(maxiter/3)){stepsize = 55;}
       // else if(2*int(maxiter/3)<=iter<=4*int(maxiter/5)){stepsize=75;}
       // else{stepsize=40;}
-      if(stopping==10){ break;}
-      fprintf(dual,"dualbound = %f, lowerbound=%f, norm of subgrad %f\t stepsize= %f \n" ,SCIPgetPrimalbound(relaxscip),lowerbound, getnorm(subgradients,nSlotConss), stepsize);
+      if(stopping==maxiter/4){ break;}
+      fprintf(dual,"dualbound = %f, lowerbound=%f, norm of subgrad %f\t stepsize= %f \n" ,SCIPgetPrimalbound(relaxscip),&lowerbound, getnorm(subgradients,nSlotConss), stepsize);
       change = SCIPgetPrimalbound(relaxscip);
       fprintf(variableinfo,"%f\n",solvals[nvars]);
       fprintf(lower,"\t norm=%f\n",getnorm(subgradients,nSlotConss));
       SCIP_CALL( SCIPfreeTransform(relaxscip) );
       // fprintf(solutions, "lowerbound = %f \n ", lowerbound);
-      //SCIPinfoMessage(relaxscip, TimeCollector, "\n subgradients found after (sec) : %f\n, lowerbound = %f \n", SCIPgetClockTime(relaxscip, varslottime),lowerbound);
+      //SCIPinfoMessage(relaxscip, TimeCollector, "\n subgradients found after (sec) : %f\n, &lowerbound = %f \n", SCIPgetClockTime(relaxscip, varslottime),&lowerbound);
       
       //add back the sum of the duals we subtracted from the main obj function
 
@@ -1233,7 +1233,7 @@ SCIP_DECL_RELAXEXEC(relaxExeclagr)
    relaxval = solvals[nvars];
    SCIPdebugMessage("relaxation bound = %e status = %d\n", relaxval, SCIPgetStatus(relaxscip));
    
-   if( SCIPgetStatus(relaxscip) == SCIP_STATUS_OPTIMAL )
+   if( SCIPisRelaxSolValid(scip) == 1 )
    {
       /* store relaxation solution in original SCIP if it improves the best relaxation solution thus far */
       if( (! SCIPisRelaxSolValid(scip)) || SCIPisGT(scip, relaxval, SCIPgetRelaxSolObj(scip)) )
@@ -1265,7 +1265,7 @@ SCIP_DECL_RELAXEXEC(relaxExeclagr)
       *lowerbound = relaxval;
       *result = SCIP_SUCCESS;
    }
-   else if( SCIPgetStatus(relaxscip) == SCIP_STATUS_INFEASIBLE )
+   else if( SCIPisRelaxSolValid(scip) == 0 )
    {
       SCIPdebugMsg(scip, "cutting off node\n");
       *result = SCIP_CUTOFF;
