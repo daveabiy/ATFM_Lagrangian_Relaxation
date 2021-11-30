@@ -1024,7 +1024,7 @@ SCIP_DECL_RELAXEXEC(relaxExeclagr)
 
 
    SCIP_Real change=0;//for saving the dual solution of previous. 
-   int maxiter=2000;
+   int maxiter=20000;
    int stopping = 0;
    for(int iter=1;iter<=maxiter;iter++)
    {
@@ -1187,12 +1187,12 @@ SCIP_DECL_RELAXEXEC(relaxExeclagr)
       // }
       // else{stepsize=1;}
       if(progress<0.1){stepsize=stepsize/iter; stopping++;}
+      stepsize = 1;
 
-
-      if(iter<3*int(maxiter/4)){stepsize = 75;}
-      else if(3*int(maxiter/4)<=iter<=4*int(maxiter/5)){stepsize=30;}
-      else{stepsize=1;}
-      if(stopping==3){ break;}
+      // if(iter<2*int(maxiter/3)){stepsize = 55;}
+      // else if(2*int(maxiter/3)<=iter<=4*int(maxiter/5)){stepsize=75;}
+      // else{stepsize=40;}
+      if(stopping==10){ break;}
       fprintf(dual,"dualbound = %f, lowerbound=%f, norm of subgrad %f\t stepsize= %f \n" ,SCIPgetPrimalbound(relaxscip),lowerbound, getnorm(subgradients,nSlotConss), stepsize);
       change = SCIPgetPrimalbound(relaxscip);
       fprintf(variableinfo,"%f\n",solvals[nvars]);
