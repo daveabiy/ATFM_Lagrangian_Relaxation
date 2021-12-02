@@ -47,6 +47,9 @@ int SCIPvardataGetNVarInBadConss(
 int* SCIPvardataGetvarids(
 	SCIP_VARDATA* vardata     /**< variable data */
 );
+int SCIPvardatagetVarindex(
+   SCIP_VARDATA* vardata
+);
 
 #endif
 

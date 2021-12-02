@@ -4,7 +4,10 @@
         "random": "cpp",
         "limits": "cpp",
         "algorithm": "cpp",
-        "thread": "cpp"
+        "thread": "cpp",
+        "*.tcc": "cpp",
+        "string": "cpp",
+        "string_view": "cpp"
     },
     "python.pythonPath": "/home/dawit/miniconda3/bin/python",
     "cmake.configureOnOpen": false,

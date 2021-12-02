@@ -72,7 +72,16 @@ int SCIPgetNSlotConss(
 SCIP_ProbData* probdata
     );
 
-
+SCIP_RETCODE SCIPgetFeasUpperbound(
+   SCIP* scip, 
+   int nconsvars,
+   SCIP_VAR*** VARSinsidegoodconss,
+   SCIP_Real** feasol,
+   SCIP_VARDATA** vardata,
+   int* increasingorder,
+   int* listnconsvars,
+   int* listconsvarids,
+   FILE** fromprob);
 /* here we create the probdata, which will be called for storage of values to the data*/
 SCIP_RETCODE probdataCreate(
    SCIP*                 scip,               /**< SCIP data structure */
@@ -105,5 +114,4 @@ SCIP_RETCODE SCIPclassifyGoodBad(SCIP* scip, SCIP_CONS** conss, int nconss, SCIP
 
 SCIP_RETCODE SCIPsolveiteration(SCIP* scip,int nSlotConss,SCIP_Real** subgradients, SCIP_Real C, SCIP_Real* stepsize,SCIP_Real** bestsolvals,SCIP_Real* upperbound,int niter);
 
-SCIP_RETCODE SCIPgetFeasUpperbound(SCIP* scip,SCIP_Real** solvals, SCIP_Real** upperbound, SCIP_Real* solobj, int niter);
 #endif

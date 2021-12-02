@@ -184,5 +184,4 @@ obj/static/O.linux.x86_64.gnu.opt/relax_lagr.o: src/relax_lagr.cpp \
  ../../src/scip/table_default.h ../../src/scip/concsolver_scip.h \
  ../../src/scip/benders_default.h ../../src/nlpi/nlpi_ipopt.h \
  ../../src/nlpi/nlpi_filtersqp.h ../../src/nlpi/nlpi_worhp.h \
- ../../src/nlpi/nlpi_all.h ../../src/scip/cons_countsols.c \
- ../../src/scip/dialog_default.h src/probdata_lagr.h src/vardata_lagr.h
+ ../../src/nlpi/nlpi_all.h src/probdata_lagr.h src/vardata_lagr.h
