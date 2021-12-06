@@ -40,11 +40,11 @@ SCIP_RETCODE SCIPincludeRelaxlagrangian(
 #ifdef __cplusplus
 }
 
-int SCIPvardataGetNVarInBadConss(
+int SCIPvardataGetnbadconssVarisin(
 	SCIP_VARDATA* vardata     /**< variable data */
 );
 
-int* SCIPvardataGetvarids(
+int* SCIPvardataGetconsscontainingvar(
 	SCIP_VARDATA* vardata     /**< variable data */
 );
 int SCIPvardatagetVarindex(

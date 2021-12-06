@@ -15,8 +15,7 @@ struct SCIP_ProbData
    SCIP_CONS**          StartConss;
    int*                 varids;                      /**<Ids for the variables found in the slot constraint*/
    int                  nSlotConss;                   // number of slot constraints.
-   int                  nStartConss;
-   SCIP_Real*           upperbound;
+   int                  nStartConss;                  // number of start constraints.
    int                  nbadconss;
    int                  ngoodconss;
    int*                 badconss;
@@ -25,6 +24,8 @@ struct SCIP_ProbData
    int*                 listnconsvars;
    int*                 listconsvarids;
    int*                 increasingorder;
+   int*                 storenconsvars;                   //will store the nconsvars in good constraints in an increasing order
+   int*                 arrangedgoodconss;                // will store the arranged cons ids(row numbers) according to the nconsvars
    
 
 };
@@ -34,37 +35,46 @@ SCIP_ProbData* probdata
 ){
     return probdata->varids;
  }
-
+/*list the number of variable each bad constraint has. ex. 2  2  2  2  2  2  2  2  2  3  3  3  3  3  3  3  3  3  3  3  3  3  3  3  3  3  3  3  3  3  3  3  3  3  3  3 */
 int* SCIPlistnconsvars(
 SCIP_ProbData* probdata
 ){
     return probdata->listnconsvars;
  }
-
+ /*contains in order the list of varindexes found in each bad constraint: (non zero coloums in each row). Examples {0,10,1,11,2,12,...}*/
 int* SCIPlistconsvarids(
 SCIP_ProbData* probdata
 ){
     return probdata->listconsvarids;
  }
+/*will store the nconsvars in good constraints in an increasing order*/ 
+int* SCIPprobdataGetStorenconsvars(
+SCIP_ProbData* probdata
+){
+    return probdata->storenconsvars;
+ }
 
+  /*will store the arranged cons ids(row numbers) according to the nconsvars*/
+int* SCIPprobdataGetArrangedgoodconss(
+SCIP_ProbData* probdata
+){
+    return probdata->arrangedgoodconss;
+ }
+
+  /* puts the SCIPlistnconsvars in increasing order: ex. 2  4  6  8  10  12  14  16  18  21  24  27  30  33  36  39  42  45  48  51  54  57  60  63  66  69  72  75  78  81  84  87  90  93  96  99*/
 int* SCIPlistincreasing(
 SCIP_ProbData* probdata
 ){
     return probdata->increasingorder;
  }
 
-SCIP_CONS** SCIPgetSlotConss(
-SCIP_ProbData* probdata
-){
-    return probdata->SlotConss;
- }
-
+/* Number of bad constrains. To change this, only change the sign of the condition. eg. 36*/
 int SCIPgetNSlotConss(
 SCIP_ProbData* probdata
 ){
     return probdata->nSlotConss;
  }
-
+/*sum of all nconsvars, used later for creating an array that collects the list of varids in each row. here all = 99*/
 int SCIPgetallnconsvars(
 SCIP_ProbData* probdata
 ){
@@ -171,18 +181,23 @@ SCIP_RETCODE probdataFree(
 SCIP_RETCODE SCIPcreateprobdata
 (   SCIP*                  relaxscip,
     SCIP_ProbData**        probdata,
-    SCIP_CONS**            conss,
-    SCIP_VAR**             vars,
     SCIP_VAR***            varbuffers,  
-    int**                   badconss
+    int**                   badconss,        //will contain the ids of those rows that will be relaxed. 
+    int**                  goodconss,        //will contain the number of variable in each row of the good constraints, i.e. those that won't be relaxed. 
+    int*                   saveindexes 
 )
 {
    FILE* prob;
    prob = fopen("probdata.txt","wr");
    int nconss = SCIPgetNConss(relaxscip);
-   int nvars = SCIPgetNVars(relaxscip);
+   
+
    int nSlotConss = 0;
+   int ngoodconss = 0;
    int id =0;
+   int nvars = SCIPgetNVars(relaxscip);
+   SCIP_VAR** vars = SCIPgetVars(relaxscip);
+   SCIP_CONS** conss = SCIPgetConss(relaxscip);
    SCIP_Bool success;
    for (int t=0; t<nconss; t++)                             /* (3) */
    {
@@ -191,16 +206,24 @@ SCIP_RETCODE SCIPcreateprobdata
       {
          ++nSlotConss;  
       }
+      else
+      {
+         ++ngoodconss;
+      }
    }
    fprintf(prob,"%d nslot conss \n",nSlotConss);
 
    int allnconsvars=0;
    int nconsvars=0;
    int counter = 0; 
-   int maxnconsvars = 0;
-
-
+   int goodcounter = 0;
+   int maxnconsvars = 0;            //to get the highest number of non-zero entries in the entire relaxed matrix. 
+   int* storenconsvars;
+   int* arrangedgoodconss;
    SCIP_CALL(SCIPallocBufferArray(relaxscip, badconss, nSlotConss));         //the badconss array will contain the row number of the bad conss  
+   SCIP_CALL(SCIPallocBufferArray(relaxscip, goodconss, ngoodconss));
+   SCIP_CALL(SCIPallocBufferArray(relaxscip, &storenconsvars, ngoodconss));
+   SCIP_CALL(SCIPallocBufferArray(relaxscip, &arrangedgoodconss, ngoodconss));
 
    /*
       we first get the row numbers of the bad conss, and save to the array: badconss.
@@ -217,8 +240,44 @@ SCIP_RETCODE SCIPcreateprobdata
          if(maxnconsvars<nconsvars){maxnconsvars=nconsvars;}
          allnconsvars+=nconsvars;
       }
-   }
 
+      else
+      {         
+         SCIP_CALL(SCIPgetConsNVars(relaxscip,cons,&nconsvars,&success));
+         storenconsvars[goodcounter]=nconsvars;
+         (*goodconss)[goodcounter]=r;
+         arrangedgoodconss[goodcounter]=r;
+         goodcounter++;
+         fprintf(prob, "%d ",nconsvars);
+      }
+   }
+   fprintf(prob,"\n");
+
+   //we now arrange the array in an increasing order, which will help us later on in creating a feasible solution. 
+   for(int r = ngoodconss-1; r>=0; --r)
+   {
+      for(int t=0; t<r; ++t)
+      {
+         int temp = 0;
+         int locator = 0;
+         if(storenconsvars[t]>storenconsvars[t+1])
+         {
+            temp = storenconsvars[t];
+            storenconsvars[t]=storenconsvars[t+1];
+            storenconsvars[t+1]=temp;
+
+            locator = arrangedgoodconss[t];
+            arrangedgoodconss[t]=arrangedgoodconss[t+1];
+            arrangedgoodconss[t+1]=locator;
+         }
+      }
+   }    
+
+   for(int r = 0; r<ngoodconss; ++r)
+   {
+      fprintf(prob," %d \t %d \n ",storenconsvars[r], arrangedgoodconss[r]);
+
+   }
    /*
       Our first objective is to create an array, containing the non-zero variables 
       found in each bad conss. But instead of listing them in multiple rows, we list them just in one. 
@@ -237,15 +296,12 @@ SCIP_RETCODE SCIPcreateprobdata
    /*to not allocate buffer array over and over again, we create one, with
    size = maxnconsvars. and then we intialize it with the first few variables from vars. 
    */
-   SCIP_CALL(SCIPallocBufferArray(relaxscip, varbuffers, maxnconsvars)); 
+   SCIP_CALL(SCIPallocBufferArray(relaxscip, varbuffers, maxnconsvars));
    for (int v = 0; v < maxnconsvars; v++)
    {
       (*varbuffers)[v] =vars[v];
    }
-   // for (int v = 0; v < nvars; v++)
-   // {
-   //    fprintf(prob,"(%s %d)\t", SCIPvarGetName(vars[v]), SCIPvarGetIndex(vars[v]));
-   // }
+
    fprintf(prob,"all = %d\n",allnconsvars);
    
    counter=0;
@@ -253,7 +309,7 @@ SCIP_RETCODE SCIPcreateprobdata
    {
       nconsvars=0;
       id = (*badconss)[r];
-      SCIP_CONS* cons = SCIPgetConss(relaxscip)[id];
+      SCIP_CONS* cons = conss[id];
 
       // printf("%s \t",SCIPconsGetName(cons));
       SCIP_CALL(SCIPgetConsNVars(relaxscip, cons, &nconsvars, &success)); 
@@ -265,20 +321,23 @@ SCIP_RETCODE SCIPcreateprobdata
       for (int j = 0; j < nconsvars; ++j)                                            /* (8) */
       {
          SCIP_VAR* varx = (*varbuffers)[j];
-         int varbufindex = SCIPvarGetIndex(varx);
+         int varbufindex = SCIPvarGetIndex((*varbuffers)[j])-SCIPvarGetIndex(vars[0]);
          assert(varbufindex != NULL);
          listconsvarids[counter]=varbufindex;
+         fprintf(prob,"%s ",SCIPvarGetName((*varbuffers)[j]));
+         
          counter++;
       }
+   
    }
    
    int* increasingorder; //example {2,4,6,9,12,...}
    SCIP_CALL(SCIPallocBufferArray(relaxscip,&increasingorder,nSlotConss));
    increasingorder[0] = listnconsvars[0]; //listnconsvars[0];
+   fprintf(prob,"\n Increasing order :\n");
    for(int r=1; r<nSlotConss;r++)
    {
       increasingorder[r]=listnconsvars[r]+increasingorder[r-1];
-
    }
    fprintf(prob,"\n");
    //printing to prob.txt
@@ -291,87 +350,13 @@ SCIP_RETCODE SCIPcreateprobdata
    {
       for (int p = increasingorder[r]-listnconsvars[r]; p < increasingorder[r]; p++)
       {
+         // fprintf(prob,"%s ",SCIPvarGetName(vars[listconsvarids[p]]));
          fprintf(prob,"%s ",SCIPvarGetName(vars[listconsvarids[p]]));
+         fprintf(prob,"%d ",listconsvarids[p]);
       }
       fprintf(prob,"\n");
    }
-   
-   // for(int s=0;s<allnconsvars;s++)
-   // {
-   //    for(int p=2-NVarInBadConss; p<increasingorder[varids[t]]; ++p)
-   //    {
-   //       printf(" %d ",p);
-   //       // printf("%s,",SCIPvarGetName(SCIPgetVars(relaxscip)[listconsvarids[s]]));
-   //    }
-   // }
 
-   
-   // counter=0;
-   // for(int r=0; r<nSlotConss;++r)
-   // {
-   //    for(int s=counter;s<(counter+listnconsvars[r]);++s)
-   //    {
-   //       printf("%s->",SCIPvarGetName(vars[listconsvarids[s]]));
-   //    }
-   //    printf("\n");
-   //    counter += listnconsvars[r];
-   //    // printf("%d\n->",counter);
-   // }
-   int* listvarswconsid;
-   SCIP_CALL(SCIPallocBufferArray(relaxscip,&listvarswconsid,allnconsvars));
-
-   //* use the following to create an alternative way of varids*//
-   // int* listvarncons;
-   // SCIP_CALL(SCIPallocBufferArray(relaxscip,&listvarncons,nvars));
-
-   // int count;
-   // for(int v=0; v<nvars;++v)
-   // {
-   //    int varid = SCIPvarGetIndex(vars[v]);
-   //    counter=0;
-   //    count =0;
-      
-   //    // printf("%s->",SCIPvarGetName(vars[v]));
-   //    for(int r=0; r<nSlotConss;++r)
-   //    {
-         
-   //       id = (*badconss)[r];
-   //       SCIP_CONS* cons = SCIPgetConss(relaxscip)[id]; 
-   //       // printf("%s \t",SCIPconsGetName(cons));
-   //       for(int s=counter;s<(counter+listnconsvars[r]);++s)
-   //       {
-   //          // printf("(%d)",s);
-   //          if(varid==listconsvarids[s])
-   //          {
-   //             listvarswconsid[s]=id;
-   //             count++;
-   //             // printf("%s->",SCIPconsGetName(conss[listvarswconsid[s]]));
-   //          }
-   //       }
-   //       counter += listnconsvars[r];
-   //       // printf("%d\n->",counter);
-   //    }
-   //    listvarncons[v]=count;
-   //    // printf("\n");
-   // }
-   
-
-
-   // counter=0;
-   // for(int v=0; v<nvars;++v)
-   // {
-   //    SCIP_VAR* var = vars[v];
-   //    printf("%s,%d",SCIPvarGetName(var),listvarncons[v]);
-   //    //next step is a creation of an array that will tell in how many bad constraints a variable is found in. 
-   //    for(int s=counter;s<(counter+listvarncons[v]);++s)
-   //    {
-   //       // printf("%s->",SCIPconsGetName(conss[listconsvarids[s]]));
-   //       printf("%s,",SCIPconsGetName(conss[listconsvarids[s]]));
-   //    }
-   //    printf("\n");
-   //    counter += listvarncons[v];
-   // //    // printf("%d\n->",counter);
-   // }
 
    fclose(prob);
 
@@ -381,6 +366,8 @@ SCIP_RETCODE SCIPcreateprobdata
    (*probdata)->listnconsvars = listnconsvars;
    (*probdata)->listconsvarids = listconsvarids;
    (*probdata)->increasingorder = increasingorder;
+   (*probdata)->arrangedgoodconss = arrangedgoodconss;
+   (*probdata)->storenconsvars = storenconsvars;
    return SCIP_OKAY;
 }
 
@@ -395,6 +382,7 @@ SCIP_Real SCIPconsGetMultiplier(SCIP* scip,SCIP_CONS** cons,SCIP_Real subgradien
    
    SCIP_Real min;
    SCIP_Bool success;
+  
    if(SCIPconsGetLhs(scip,*cons,&success)==-SCIPinfinity(scip))
    {
       if(firstiteration==true)
@@ -415,9 +403,11 @@ SCIP_Real SCIPconsGetMultiplier(SCIP* scip,SCIP_CONS** cons,SCIP_Real subgradien
          {
             min = 0;                     //to make sure that if the constraint doesn't have any variables, the dual will be 0. 
          }
+
          else
          {
-            SCIP_Real compare[nconsvars] = {0};
+            SCIP_Real* compare;
+            SCIP_CALL(SCIPallocBufferArray(scip, &compare, nconsvars));
             for(int j=0;j<nconsvars;j++)
             {
                SCIP_VAR* consvar= varbuffer[j];
@@ -454,6 +444,7 @@ SCIP_Real SCIPconsGetMultiplier(SCIP* scip,SCIP_CONS** cons,SCIP_Real subgradien
          }
       }
    }
+   return SCIP_OKAY;
 }
       
 
@@ -494,7 +485,7 @@ SCIP_Real SCIPgetSubgradients(
          SCIP_VAR* consvar = varbuffer[j];
          vardata = SCIPvarGetData(consvar);
          
-         const char * consvarname = SCIPvarGetName(consvar);
+         // const char * consvarname = SCIPvarGetName(consvar);
          //prinf("\t\t (%s,%f)\n",consvarname, solvals[SCIPvardataGetVarID(vardata)]);
          addsolval += solvals[SCIPvardataGetVarID(vardata)];   
          
@@ -638,30 +629,37 @@ SCIP_RETCODE SCIPsolveiteration(SCIP* scip,int nSlotConss,SCIP_Real** subgradien
 /*to get a feasible upperbound*/
 SCIP_RETCODE SCIPgetFeasUpperbound(
    SCIP* relaxscip,   
-   int nconsvars,
-   SCIP_VAR*** VARSinsidegoodconss,
-   SCIP_Real** feasol,
    SCIP_VARDATA** vardata,
+   SCIP_VAR*** VARSinsidegoodconss,
+   int** feasol,
+   int nSlotConss,
    int* increasingorder,
    int* listnconsvars,
    int* listconsvarids,
-   FILE** fromprob)
+   int* arrangedgoodconss,
+   FILE** fromprob,
+   SCIP_Real* weights,
+   SCIP_Real* objVal,                               //final objective value in original problem, when multiplied with the original weight. 
+   SCIP_SOL** mysol
+   )
 {
    SCIP_Bool valid;
    SCIP_VAR** vars=SCIPgetVars(relaxscip);
-   
+   int nvars = SCIPgetNVars(relaxscip);
+   int nconsvars = 0;
+   int nconss = SCIPgetNConss(relaxscip);
 
-   for(int r = 0; r<SCIPgetNConss(relaxscip);r++)
+   for(int r = 0; r<nconss-nSlotConss;r++)
    {
-      
-      SCIP_CONS* cons = SCIPgetConss(relaxscip)[r];  
+      int id = arrangedgoodconss[r];
+      SCIP_CONS* cons = SCIPgetConss(relaxscip)[id];  
+      fprintf((*fromprob),"\n %s, %d\n",SCIPconsGetName(cons), id);
       if(SCIPconsGetLhs(relaxscip,cons,&valid)==1)
       {
 
          SCIP_CALL(SCIPgetConsNVars(relaxscip, cons, &nconsvars, &valid));
          SCIP_CALL(SCIPgetConsVars(relaxscip, cons, (*VARSinsidegoodconss), nconsvars, &valid));
          if (!valid){abort(); }
-         fprintf((*fromprob),"\n %s\n",SCIPconsGetName(cons));
          for (int j = 0; j < nconsvars; ++j)                                            /* (8) */
          {
             SCIP_VAR* varx = ((*VARSinsidegoodconss))[j];
@@ -671,33 +669,25 @@ SCIP_RETCODE SCIPgetFeasUpperbound(
             assert(varbufindex != NULL);
             fprintf((*fromprob),"varbufindex %d\t",varbufindex);  
 
-            if ((*feasol)[varbufindex]==-1||(*feasol)[varbufindex]==2)
+            if ((*feasol)[varbufindex]!=0)         //if it is -1 or 2 or another thing, depending on what we assigned for it. 
             {
                
                (*feasol)[varbufindex]=1;
-               for(int s=j+1; s<nconsvars;++s)
-               {
-                  SCIP_VAR* varnext = ((*VARSinsidegoodconss))[s];
-                  *vardata = SCIPvarGetData(varnext);
-                  int varnextindex = SCIPvardatagetVarindex(*vardata);
-                  fprintf((*fromprob),"nextvarindex %d \t",varnextindex);
-                  (*feasol)[varnextindex]=0;
-               }
-
                *vardata=SCIPvarGetData(varx);
-               int* varids = SCIPvardataGetvarids(*vardata); 
-               assert(varids=!NULL);
-               int NVarInBadConss = SCIPvardataGetNVarInBadConss(*vardata);
-               fprintf((*fromprob),"nvarincons = %d\t",NVarInBadConss);
 
-               if(NVarInBadConss==0)   //if the variable isnot constrained by any capacity, it will become 1. 
+               int* varids = SCIPvardataGetconsscontainingvar(*vardata); 
+               assert(varids=!NULL);
+               int nbadconssVarisin = SCIPvardataGetnbadconssVarisin(*vardata);
+               fprintf((*fromprob),"nvarincons = %d\t",nbadconssVarisin);
+
+               if(nbadconssVarisin==0)   //if the variable isnot constrained by any capacity, it will become 1. 
                {
                   (*feasol)[varbufindex]=1;
                }
 
                else
                {         
-                  for(int t=0;t<NVarInBadConss;t++)
+                  for(int t=0;t<nbadconssVarisin;t++)
                   {
             
                      fprintf((*fromprob),"(sid=%d, order=%d, nconsvars=%d,%d) \t",varids[t],increasingorder[varids[t]],listnconsvars[varids[t]],increasingorder[increasingorder[varids[t]]]);
@@ -706,28 +696,74 @@ SCIP_RETCODE SCIPgetFeasUpperbound(
                      for(int p=increasingorder[varids[t]]-listnconsvars[varids[t]]; p<increasingorder[varids[t]]; ++p)
                      {
 
-                        if(SCIPvarGetIndex(vars[listconsvarids[p]])!=varbufindex)//making sure we are not working on the same variable
+                        if(SCIPvarGetIndex(vars[listconsvarids[p]])-SCIPvarGetIndex(vars[0])!=varbufindex)//making sure we are not working on the same variable
                         {
                            fprintf((*fromprob),"var = %s\t",SCIPvarGetName(vars[listconsvarids[p]]));
                            if((*feasol)[listconsvarids[p]]==-1||(*feasol)[listconsvarids[p]]==2)
                            {
                               (*feasol)[listconsvarids[p]]=0;
                            }
+                           else
+                           {
+                              continue;
+                           }
                         }
                      }
                      fprintf((*fromprob),"\n");
                   }  
                }
+
+               for(int s=0; s<nconsvars;++s)
+               {
+                  if(s!=j)
+                  {
+                 
+                     SCIP_VAR* varnext = ((*VARSinsidegoodconss))[s];
+                     *vardata = SCIPvarGetData(varnext);
+                     int varnextindex = SCIPvardatagetVarindex(*vardata);
+                     fprintf((*fromprob),"nextvarindex %d \t",varnextindex);
+                     (*feasol)[varnextindex]=0;
+                  }
+               }
             }
                   
-            fprintf((*fromprob),"(%s,%d,%f)\n",SCIPvarGetName(varx), varbufindex,(*feasol)[varbufindex]);
+            fprintf((*fromprob),"(%s,%d,%d)\n",SCIPvarGetName(varx), varbufindex,(*feasol)[varbufindex]);
          }
          fprintf((*fromprob),"\n");
       }  
    }
 
- 
+   /*now we save this solution to the solution array given*/
 
+   (*objVal) = 0;
+   SCIP_CALL( SCIPcreateSol(relaxscip, mysol, NULL) );
+
+   for(int v=0;v<nvars;v++)
+   {
+      (*objVal) += weights[v]*((*feasol)[v]);
+      if((*feasol)[v]==-1){(*feasol)[v]=1;}
+      fprintf((*fromprob)," (%s %d weight %f) \n ", SCIPvarGetName(vars[v]),(*feasol)[v], weights[v]);
+      SCIPsetSolVal(relaxscip,(*mysol),vars[v],(*feasol)[v]);
+   }
+
+   fprintf((*fromprob),"objval  in original value will be: %f", (*objVal));
+
+   SCIP_CALL( SCIPtrySol(relaxscip,(*mysol),TRUE,TRUE, TRUE,TRUE, TRUE,&valid));
+   SCIP_CALL(SCIPprintSol(relaxscip,(*mysol),*fromprob,TRUE));
+   if( valid )
+   {
+      SCIP_CALL( SCIPsetObjlimit(relaxscip, (*objVal)));
+      printf("heuristic found a solutions in subproblem; solution %d feasible in original problem\n");
+      SCIPdebugMsg(relaxscip, "heuristic found a solutions in subproblem; solution %d feasible in original problem\n");
+      // SCIP_CALL( SCIPmarkRelaxSolValid(scip, relax, TRUE) );
+   }
+   else
+   {
+      /* free solution structure, since SCIPtranslateSubSol would recreate in the next round */
+      printf("didn't work");
+      SCIP_CALL( SCIPfreeSol(relaxscip, mysol ));
+      assert(mysol == NULL);
+   }
    return SCIP_OKAY;
 }
 
@@ -750,10 +786,10 @@ SCIP_RETCODE scipgetsolutions(SCIP* scip, SCIP_VAR** vars, SCIP_Real** solvals, 
       sum =SCIPvarGetObj(var);
       
       vardata=SCIPvarGetData(var);
-      int* varids = SCIPvardataGetvarids(vardata); 
-      int NVarInBadConss = SCIPvardataGetNVarInBadConss(vardata);
+      int* varids = SCIPvardataGetconsscontainingvar(vardata); 
+      int nbadconssVarisin = SCIPvardataGetnbadconssVarisin(vardata);
 
-      for(int t=0;t<NVarInBadConss;t++)
+      for(int t=0;t<nbadconssVarisin;t++)
       {
          sum += dualmultipliers[varids[t]];
          fprintf(varobj,"{%d, %f, %f\t",varids[t], dualmultipliers[varids[t]],sum);
@@ -792,11 +828,13 @@ SCIP_RETCODE scipgetsolutions(SCIP* scip, SCIP_VAR** vars, SCIP_Real** solvals, 
    fclose(varobj);
    fclose(solutions);
    fclose(problemstate);
+
+   return SCIP_OKAY;
 }
 
 SCIP_Real getnorm(SCIP_Real* array, int sizeofarray)
 {
-   SCIP_Real norm;
+   SCIP_Real norm = 0;
    for(int r=0; r<sizeofarray;++r)
    {
       norm += array[r]*array[r];

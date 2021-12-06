@@ -1,2 +1,0 @@
-dualbound = 1.000000, lowerbound=6.855655, norm of subgrad 1.000000	dualbound = 1.000000, lowerbound=6.708204, norm of subgrad 244.981990	 stepsize= -0.000000 
-dualbound = 90.000000, lowerbound=15.000000, norm of subgrad 1.000000	dualbound = 90.000000, lowerbound=6.708204, norm of subgrad 244.981990	 stepsize= -0.000000 

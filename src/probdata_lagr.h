@@ -15,13 +15,13 @@
 
 /*classifying and storing the slot and start constraints in PROBDATA
 create probdata*/
-SCIP_RETCODE SCIPcreateprobdata(
-    SCIP*                  scip,
-    SCIP_ProbData**        probdata,
-    SCIP_CONS**            conss,
-    SCIP_VAR**            vars,
-    SCIP_VAR***            varbuffers,
-    int**                   badconss
+SCIP_RETCODE SCIPcreateprobdata
+(   SCIP*                   relaxscip,
+    SCIP_ProbData**         probdata,
+    SCIP_VAR***             varbuffers,  
+    int**                   badconss,        //will contain the ids of those rows that will be relaxed. 
+    int**                   goodconss,         //will contain the number of variable in each row of the good constraints, i.e. those that won't be relaxed. 
+    int*                    saveindexes
 );
 
 int SCIPgetallnconsvars(
@@ -34,6 +34,17 @@ SCIP_RETCODE GetNGoodandNbad(
    SCIP_PROBDATA** probdata
 
 );
+
+/*will store the nconsvars in good constraints in an increasing order*/ 
+int* SCIPprobdataGetStorenconsvars(
+SCIP_ProbData* probdata
+);
+
+/*will store the arranged cons ids(row numbers) according to the nconsvars*/
+int* SCIPprobdataGetArrangedgoodconss(
+SCIP_ProbData* probdata
+);
+
 
 /*get's the ids of the variables found in the slot constraints*/
 int* SCIPconsGetvarids(
@@ -72,16 +83,23 @@ int SCIPgetNSlotConss(
 SCIP_ProbData* probdata
     );
 
+/*given an array of an initial solution array, this function will generate a feasible solution based on that array*/
 SCIP_RETCODE SCIPgetFeasUpperbound(
-   SCIP* scip, 
-   int nconsvars,
-   SCIP_VAR*** VARSinsidegoodconss,
-   SCIP_Real** feasol,
+   SCIP* relaxscip,   
    SCIP_VARDATA** vardata,
+   SCIP_VAR*** VARSinsidegoodconss,
+   int** feasol,
+   int nSlotConss,
    int* increasingorder,
    int* listnconsvars,
    int* listconsvarids,
-   FILE** fromprob);
+   int* arrangedgoodconss,
+   FILE** fromprob,
+   SCIP_Real* weights,
+   SCIP_Real* objVal,                               //final objective value in original problem, when multiplied with the original weight. 
+   SCIP_SOL** mysol
+   );
+
 /* here we create the probdata, which will be called for storage of values to the data*/
 SCIP_RETCODE probdataCreate(
    SCIP*                 scip,               /**< SCIP data structure */
