@@ -85,7 +85,7 @@ SCIP_ProbData* probdata
 
 /*given an array of an initial solution array, this function will generate a feasible solution based on that array*/
 SCIP_RETCODE SCIPgetFeasUpperbound(
-   SCIP* relaxscip,   
+   SCIP* scip,   
    SCIP_VARDATA** vardata,
    SCIP_VAR*** VARSinsidegoodconss,
    int** feasol,

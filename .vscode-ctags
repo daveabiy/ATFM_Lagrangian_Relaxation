@@ -1,0 +1,126 @@
+!_TAG_FILE_FORMAT	2	/extended format; --format=1 will not append ;" to lines/
+!_TAG_FILE_SORTED	1	/0=unsorted, 1=sorted, 2=foldcase/
+!_TAG_OUTPUT_MODE	u-ctags	/u-ctags or e-ctags/
+!_TAG_PROGRAM_AUTHOR	Universal Ctags Team	//
+!_TAG_PROGRAM_NAME	Universal Ctags	/Derived from Exuberant Ctags/
+!_TAG_PROGRAM_URL	https://ctags.io/	/official site/
+!_TAG_PROGRAM_VERSION	0.0.0	//
+$(BINDIR)	Makefile	/^$(BINDIR):$/;"	t
+$(MAINFILE)	Makefile	/^$(MAINFILE):	$(BINDIR) $(OBJDIR) $(SCIPLIBFILE) $(LPILIBFILE) $(NLPILIBFILE) $(MAINOBJFILES)$/;"	t
+$(MAINSHORTLINK)	Makefile	/^$(MAINSHORTLINK):	$(MAINFILE)$/;"	t
+$(OBJDIR)	Makefile	/^$(OBJDIR):$/;"	t
+$(OBJDIR)/%.o	Makefile	/^$(OBJDIR)\/%.o:	$(SRCDIR)\/%.c$/;"	t
+$(OBJDIR)/%.o	Makefile	/^$(OBJDIR)\/%.o:	$(SRCDIR)\/%.cpp$/;"	t
+CMAINOBJ	Makefile	/^CMAINOBJ	=	cmain.o$/;"	m
+CXXMAINOBJ	Makefile	/^CXXMAINOBJ	= relax_lagr.o\\$/;"	m
+MAIN	Makefile	/^MAIN		=	$(MAINNAME).$(BASE).$(LPS)$(EXEEXTENSION)$/;"	m
+MAINFILE	Makefile	/^MAINFILE	=	$(BINDIR)\/$(MAIN)$/;"	m
+MAINNAME	Makefile	/^MAINNAME	=	LagrangianRelaxation$/;"	m
+MAINOBJFILES	Makefile	/^MAINOBJFILES	=	$(addprefix $(OBJDIR)\/,$(CMAINOBJ))$/;"	m
+MAINSHORTLINK	Makefile	/^MAINSHORTLINK	=	$(BINDIR)\/$(MAINNAME)$/;"	m
+MAINSRC	Makefile	/^MAINSRC		=	$(addprefix $(SRCDIR)\/,$(CMAINOBJ:.o=.c))$/;"	m
+RELAX_DESC	src/relax.cpp	/^#define RELAX_DESC /;"	d	file:
+RELAX_DESC	src/relax_lagr.cpp	/^#define RELAX_DESC /;"	d	file:
+RELAX_FREQ	src/relax.cpp	/^#define RELAX_FREQ /;"	d	file:
+RELAX_FREQ	src/relax_lagr.cpp	/^#define RELAX_FREQ /;"	d	file:
+RELAX_NAME	src/relax.cpp	/^#define RELAX_NAME /;"	d	file:
+RELAX_NAME	src/relax_lagr.cpp	/^#define RELAX_NAME /;"	d	file:
+RELAX_PRIORITY	src/relax.cpp	/^#define RELAX_PRIORITY /;"	d	file:
+RELAX_PRIORITY	src/relax_lagr.cpp	/^#define RELAX_PRIORITY /;"	d	file:
+SCIPDIR	Makefile	/^SCIPDIR         =       ..\/..$/;"	m
+SCIPVERSION	Makefile	/^SCIPVERSION			:=$(shell $(SCIPDIR)\/bin\/scip.$(BASE).$(LPS).$(TPI)$(EXEEXTENSION) -v | sed -e '/;"	m
+SCIP_DECL_RELAXEXEC	src/relax.cpp	/^SCIP_DECL_RELAXEXEC(relaxExeclagr)$/;"	f	file:
+SCIP_DECL_RELAXEXEC	src/relax_lagr.cpp	/^SCIP_DECL_RELAXEXEC(relaxExeclagr)$/;"	f	file:
+SCIP_DECL_RELAXFREE	src/relax.cpp	/^SCIP_DECL_RELAXFREE(relaxFreelagr)$/;"	f
+SCIP_DECL_RELAXFREE	src/relax_lagr.cpp	/^SCIP_DECL_RELAXFREE(relaxFreelagr)$/;"	f	file:
+SCIP_DECL_RELAXINIT	src/relax.cpp	/^SCIP_DECL_RELAXINIT(relaxInitlagr)$/;"	f	file:
+SCIP_DECL_RELAXINIT	src/relax_lagr.cpp	/^SCIP_DECL_RELAXINIT(relaxInitlagr)$/;"	f	file:
+SCIP_ProbData	src/probdata_lagr.cpp	/^struct SCIP_ProbData$/;"	s	file:
+SCIP_ProbData	src/relax.cpp	/^struct SCIP_ProbData$/;"	s	file:
+SCIP_RelaxData	src/relax.cpp	/^struct SCIP_RelaxData$/;"	s	file:
+SCIP_RelaxData	src/relax_lagr.cpp	/^struct SCIP_RelaxData$/;"	s	file:
+SCIP_VarData	src/relax.cpp	/^struct SCIP_VarData$/;"	s	file:
+SCIP_VarData	src/vardata_lagr.cpp	/^struct SCIP_VarData$/;"	s	file:
+SCIPconsGetDualSlotconss	src/relax.cpp	/^SCIP_Real* SCIPconsGetDualSlotconss($/;"	f	typeref:typename:SCIP_Real *	file:
+SCIPconsGetMultiplier	src/probdata_lagr.cpp	/^SCIP_Real SCIPconsGetMultiplier(SCIP* scip,SCIP_CONS** cons,SCIP_Real subgradient,SCIP_Real C, S/;"	f	typeref:typename:SCIP_Real
+SCIPconsGetSlotConss	src/relax.cpp	/^SCIP_CONS ** SCIPconsGetSlotConss($/;"	f	typeref:typename:SCIP_CONS **	file:
+SCIPconsGetStartConss	src/relax.cpp	/^SCIP_CONS ** SCIPconsGetStartConss($/;"	f	typeref:typename:SCIP_CONS **	file:
+SCIPconsGetnSlotConss	src/relax.cpp	/^int SCIPconsGetnSlotConss($/;"	f	typeref:typename:int	file:
+SCIPconsGetnStartConss	src/relax.cpp	/^int SCIPconsGetnStartConss($/;"	f	typeref:typename:int	file:
+SCIPcreateprobdata	src/probdata_lagr.cpp	/^SCIP_RETCODE SCIPcreateprobdata$/;"	f	typeref:typename:SCIP_RETCODE
+SCIPgetFeasUpperbound	src/probdata_lagr.cpp	/^SCIP_RETCODE SCIPgetFeasUpperbound(SCIP* scip, SCIP_Real** solvals, SCIP_Real** upperbound, SCIP/;"	f	typeref:typename:SCIP_RETCODE
+SCIPgetNSlotConss	src/probdata_lagr.cpp	/^int SCIPgetNSlotConss($/;"	f	typeref:typename:int
+SCIPgetSlotConss	src/probdata_lagr.cpp	/^SCIP_CONS** SCIPgetSlotConss($/;"	f	typeref:typename:SCIP_CONS **
+SCIPgetSubgradients	src/probdata_lagr.cpp	/^SCIP_Real SCIPgetSubgradients($/;"	f	typeref:typename:SCIP_Real
+SCIPincludeRelaxlagrangian	src/relax.cpp	/^SCIP_RETCODE SCIPincludeRelaxlagrangian($/;"	f	typeref:typename:SCIP_RETCODE
+SCIPincludeRelaxlagrangian	src/relax_lagr.cpp	/^SCIP_RETCODE SCIPincludeRelaxlagrangian($/;"	f	typeref:typename:SCIP_RETCODE
+SCIPslotgetvarids	src/probdata_lagr.cpp	/^int* SCIPslotgetvarids($/;"	f	typeref:typename:int *
+SCIPsolveiteration	src/probdata_lagr.cpp	/^SCIP_RETCODE SCIPsolveiteration(SCIP* scip,int nSlotConss,SCIP_Real** subgradients, SCIP_Real C,/;"	f	typeref:typename:SCIP_RETCODE
+SCIPvarGetQuotient	src/vardata_lagr.cpp	/^SCIP_Real SCIPvarGetQuotient(SCIP_VARDATA* vardata)$/;"	f	typeref:typename:SCIP_Real
+SCIPvarchangeDuals	src/vardata_lagr.cpp	/^SCIP_RETCODE SCIPvarchangeDuals(SCIP* relaxscip,SCIP_VAR*** vars, SCIP_Real* dualmultipliers, SC/;"	f	typeref:typename:SCIP_RETCODE
+SCIPvardataCreateLagrangian	src/vardata_lagr.cpp	/^SCIP_RETCODE SCIPvardataCreateLagrangian($/;"	f	typeref:typename:SCIP_RETCODE
+SCIPvardataGetConss	src/relax.cpp	/^SCIP_CONS** SCIPvardataGetConss($/;"	f	typeref:typename:SCIP_CONS **	file:
+SCIPvardataGetSlotConss	src/vardata_lagr.cpp	/^SCIP_CONS** SCIPvardataGetSlotConss($/;"	f	typeref:typename:SCIP_CONS **
+SCIPvardataGetVarID	src/vardata_lagr.cpp	/^int SCIPvardataGetVarID($/;"	f	typeref:typename:int
+SCIPvardataGetconsids	src/vardata_lagr.cpp	/^int* SCIPvardataGetconsids($/;"	f	typeref:typename:int *
+SCIPvardataGetnVarConss	src/relax.cpp	/^int SCIPvardataGetnVarConss($/;"	f	typeref:typename:int	file:
+SCIPvardataGetnVarSlotConss	src/relax.cpp	/^int SCIPvardataGetnVarSlotConss($/;"	f	typeref:typename:int	file:
+SCIPvardataGetnVarSlotConss	src/vardata_lagr.cpp	/^int SCIPvardataGetnVarSlotConss($/;"	f	typeref:typename:int
+SlotConss	src/probdata_lagr.cpp	/^   SCIP_CONS**          SlotConss;$/;"	m	struct:SCIP_ProbData	typeref:typename:SCIP_CONS **	file:
+SlotConss	src/relax.cpp	/^   SCIP_CONS**          SlotConss;                    \/\/array with all slot constraits. i.e. t/;"	m	struct:SCIP_ProbData	typeref:typename:SCIP_CONS **	file:
+StartConss	src/probdata_lagr.cpp	/^   SCIP_CONS**          StartConss;$/;"	m	struct:SCIP_ProbData	typeref:typename:SCIP_CONS **	file:
+StartConss	src/relax.cpp	/^   SCIP_CONS**          StartConss;                   \/\/ array with all start constraits. i.e./;"	m	struct:SCIP_ProbData	typeref:typename:SCIP_CONS **	file:
+VarConss	src/relax.cpp	/^	SCIP_CONS**          VarConss;                     \/** array with all constraints where the va/;"	m	struct:SCIP_VarData	typeref:typename:SCIP_CONS **	file:
+VarConss	src/vardata_lagr.cpp	/^   SCIP_CONS**                      VarConss;$/;"	m	struct:SCIP_VarData	typeref:typename:SCIP_CONS **	file:
+VarSlotConss	src/relax.cpp	/^	SCIP_CONS**          VarSlotConss;                 \/** array only with the slotconstraints whe/;"	m	struct:SCIP_VarData	typeref:typename:SCIP_CONS **	file:
+VarSlotConss	src/vardata_lagr.cpp	/^   SCIP_CONS**                      VarSlotConss;                   \/**<contains all slot const/;"	m	struct:SCIP_VarData	typeref:typename:SCIP_CONS **	file:
+VarStartConss	src/relax.cpp	/^	SCIP_CONS*           VarStartConss;                \/** VarStartConss where the var is occuring/;"	m	struct:SCIP_VarData	typeref:typename:SCIP_CONS *	file:
+__SCIP_PROBDATA_LAGR__	src/probdata_lagr.h	/^#define __SCIP_PROBDATA_LAGR__$/;"	d
+__SCIP_RELAX_lagr_H__	src/relax_lagr.h	/^#define __SCIP_RELAX_lagr_H__$/;"	d
+__SCIP_VARDATA_LAGR__	src/vardata_lagr.h	/^#define __SCIP_VARDATA_LAGR__$/;"	d
+all	Makefile	/^all:            $(SCIPDIR) $(MAINFILE) $(MAINSHORTLINK)$/;"	t
+bestsolvals	src/relax_lagr.cpp	/^   SCIP_Real* bestsolvals;$/;"	m	struct:SCIP_RelaxData	typeref:typename:SCIP_Real *	file:
+btoa	src/probdata_lagr.cpp	/^#define btoa(/;"	d	file:
+clean	Makefile	/^clean:		$(OBJDIR)$/;"	t
+consids	src/vardata_lagr.cpp	/^   int*                              consids;$/;"	m	struct:SCIP_VarData	typeref:typename:int *	file:
+dualmultipliers	src/relax.cpp	/^   SCIP_Real*           dualmultipliers;                          \/\/lambda related with the sl/;"	m	struct:SCIP_ProbData	typeref:typename:SCIP_Real *	file:
+extract	src/probdata_lagr.cpp	/^void extract(char *s,char *t,char *d,int pos,int len)$/;"	f	typeref:typename:void
+feasiblesol	src/relax_lagr.cpp	/^   SCIP_Real* feasiblesol;$/;"	m	struct:SCIP_RelaxData	typeref:typename:SCIP_Real *	file:
+lint	Makefile	/^lint:		$(MAINSRC)$/;"	t
+main	src/cmain.c	/^int main($/;"	f	typeref:typename:int
+nSlotConss	src/probdata_lagr.cpp	/^   int                  nSlotConss;                   \/\/ number of slot constraints.$/;"	m	struct:SCIP_ProbData	typeref:typename:int	file:
+nSlotConss	src/relax.cpp	/^   int                  nSlotConss;                   \/\/ number of slot constraints.$/;"	m	struct:SCIP_ProbData	typeref:typename:int	file:
+nStartConss	src/probdata_lagr.cpp	/^   int                  nStartConss;$/;"	m	struct:SCIP_ProbData	typeref:typename:int	file:
+nStartConss	src/relax.cpp	/^   int                  nStartConss;                  \/\/ number of start constraints. $/;"	m	struct:SCIP_ProbData	typeref:typename:int	file:
+nVarConss	src/relax.cpp	/^	int                  nVarConss;                    \/** number of constraints in VarConss *\/$/;"	m	struct:SCIP_VarData	typeref:typename:int	file:
+nVarConss	src/vardata_lagr.cpp	/^   int                              nVarConss;$/;"	m	struct:SCIP_VarData	typeref:typename:int	file:
+nVarSlotConss	src/relax.cpp	/^	int                  nVarSlotConss;                \/** number of slotconstraints in (slot)VarC/;"	m	struct:SCIP_VarData	typeref:typename:int	file:
+nVarSlotConss	src/vardata_lagr.cpp	/^   int                              nVarSlotConss;                 \/**<number of slot constrain/;"	m	struct:SCIP_VarData	typeref:typename:int	file:
+nVarStartConss	src/relax.cpp	/^	int                  nVarStartConss;               \/** number of VarStartConsss in VarConss  (/;"	m	struct:SCIP_VarData	typeref:typename:int	file:
+nvars	src/relax.cpp	/^   int                  nvars;$/;"	m	struct:SCIP_ProbData	typeref:typename:int	file:
+probdataCreate	src/probdata_lagr.cpp	/^SCIP_RETCODE probdataCreate($/;"	f	typeref:typename:SCIP_RETCODE
+probdataFree	src/probdata_lagr.cpp	/^SCIP_RETCODE probdataFree($/;"	f	typeref:typename:SCIP_RETCODE
+relaxCopylagr	src/relax.cpp	/^#define relaxCopylagr /;"	d	file:
+relaxExitlagr	src/relax.cpp	/^#define relaxExitlagr /;"	d	file:
+relaxExitlagr	src/relax_lagr.cpp	/^#define relaxExitlagr /;"	d	file:
+relaxExitsollagr	src/relax.cpp	/^#define relaxExitsollagr /;"	d	file:
+relaxExitsollagr	src/relax_lagr.cpp	/^#define relaxExitsollagr /;"	d	file:
+relaxInitsollagr	src/relax.cpp	/^#define relaxInitsollagr /;"	d	file:
+relaxInitsollagr	src/relax_lagr.cpp	/^#define relaxInitsollagr /;"	d	file:
+runShell	src/cmain.c	/^SCIP_RETCODE runShell($/;"	f	typeref:typename:SCIP_RETCODE	file:
+scip	Makefile	/^scip:$/;"	t
+sol	src/relax.cpp	/^   SCIP_SOL* sol;         \/**current solution(working solution)*\/$/;"	m	struct:SCIP_RelaxData	typeref:typename:SCIP_SOL *	file:
+sol	src/relax_lagr.cpp	/^   SCIP_SOL* sol;         \/**current solution(working solution)*\/$/;"	m	struct:SCIP_RelaxData	typeref:typename:SCIP_SOL *	file:
+subgradients	src/relax.cpp	/^   SCIP_Real*           subgradients;$/;"	m	struct:SCIP_VarData	typeref:typename:SCIP_Real *	file:
+tags	Makefile	/^tags:$/;"	t
+test	Makefile	/^test:           $(MAINFILE)$/;"	t
+upperbound	src/probdata_lagr.cpp	/^   SCIP_Real* upperbound;$/;"	m	struct:SCIP_ProbData	typeref:typename:SCIP_Real *	file:
+upperbound	src/relax_lagr.cpp	/^   SCIP_Real* upperbound;$/;"	m	struct:SCIP_RelaxData	typeref:typename:SCIP_Real *	file:
+var	src/vardata_lagr.cpp	/^   SCIP_VAR*                        var;$/;"	m	struct:SCIP_VarData	typeref:typename:SCIP_VAR *	file:
+vardata	src/relax_lagr.cpp	/^   SCIP_VARDATA* vardata;$/;"	m	struct:SCIP_RelaxData	typeref:typename:SCIP_VARDATA *	file:
+vardataDelete	src/vardata_lagr.cpp	/^SCIP_RETCODE vardataDelete($/;"	f	typeref:typename:SCIP_RETCODE
+vardatafree	src/vardata_lagr.cpp	/^SCIP_RETCODE vardatafree($/;"	f	typeref:typename:SCIP_RETCODE
+varid	src/vardata_lagr.cpp	/^   int                               varid;$/;"	m	struct:SCIP_VarData	typeref:typename:int	file:
+varids	src/probdata_lagr.cpp	/^   int*                 varids;                      \/**<Ids for the variables found in the slo/;"	m	struct:SCIP_ProbData	typeref:typename:int *	file:
+varquotient	src/vardata_lagr.cpp	/^   SCIP_Real                        varquotient;$/;"	m	struct:SCIP_VarData	typeref:typename:SCIP_Real	file:
+vars	src/relax.cpp	/^   SCIP_VAR**           vars;$/;"	m	struct:SCIP_ProbData	typeref:typename:SCIP_VAR **	file:

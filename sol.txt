@@ -1,0 +1,21 @@
+number of solutions 1, first iteration 	 bound=0.000000, 	 objsol=0.000000 
+lowerbound = 0.000000 
+ number of solutions 3, first iteration 	 bound=-50.000000, 	 objsol=-50.000000 
+lowerbound = 6.000000 
+ number of solutions 4, first iteration 	 bound=-54.000000, 	 objsol=-54.000000 
+lowerbound = 12.000000 
+ number of solutions 5, first iteration 	 bound=-46.416667, 	 objsol=-46.416667 
+lowerbound = 18.000000 
+ number of solutions 6, first iteration 	 bound=-34.833333, 	 objsol=-34.833333 
+lowerbound = 24.000000 
+ number of solutions 6, first iteration 	 bound=-29.322222, 	 objsol=-29.322222 
+lowerbound = 12.000000 
+ number of solutions 7, first iteration 	 bound=-24.436111, 	 objsol=-24.436111 
+lowerbound = 12.000000 
+ number of solutions 8, first iteration 	 bound=-14.468750, 	 objsol=-14.468750 
+lowerbound = 15.000000 
+ number of solutions 9, first iteration 	 bound=-13.230324, 	 objsol=-13.230324 
+lowerbound = 14.000000 
+ number of solutions 10, first iteration 	 bound=-9.557573, 	 objsol=-9.557573 
+lowerbound = 9.000000 
+ 

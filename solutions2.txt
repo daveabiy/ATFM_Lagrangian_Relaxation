@@ -1,0 +1,8 @@
+first iteration 	 bound=-7.000000, 	 objsol=-7.000000 
+objective value:                                   -7
+t_x_{1}_{0}                                         1 	(obj:4)
+t_x_{2}_{0}                                         1 	(obj:4)
+t_x_{3}_{0}                                         1 	(obj:4)
+t_x_{4}_{0}                                         1 	(obj:4)
+t_x_{5}_{0}                                         1 	(obj:4)
+t_x_{6}_{0}                                         1 	(obj:3)
