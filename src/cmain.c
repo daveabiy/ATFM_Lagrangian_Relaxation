@@ -51,7 +51,6 @@ SCIP_RETCODE runShell(
    /* include plugins */
    SCIP_CALL( SCIPincludeDefaultPlugins(scip) );
    SCIP_CALL( SCIPincludeRelaxlagrangian(scip) );
-  
 
    /* we disable the presolve for the generation of the columns */
    SCIP_CALL( SCIPsetIntParam(scip,"presolving/maxrestarts",0) );
@@ -75,6 +74,7 @@ SCIP_RETCODE runShell(
 
    return SCIP_OKAY;
 }
+
 
 /** main method */
 int main(

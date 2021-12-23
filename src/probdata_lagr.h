@@ -71,17 +71,15 @@ SCIP_ProbData* probdata
 SCIP_CONS** SCIPgetSlotConss(
 SCIP_ProbData* probdata
     );
-SCIP_RETCODE scipgetsolutions(
-    SCIP* scip, SCIP_VAR** vars,
-    SCIP_Real** solvals, 
-    SCIP_Real* relaxval, 
-    SCIP_Real* dualmultipliers, 
-    SCIP_Real sumofduals,
-    SCIP_SOL** bestsol);
 
 int SCIPgetNSlotConss(
 SCIP_ProbData* probdata
     );
+
+/*in which good conss is a variable found in*/
+int* SCIPVarinwhichgoodconss(
+SCIP_ProbData* probdata
+);
 
 /*given an array of an initial solution array, this function will generate a feasible solution based on that array*/
 SCIP_RETCODE SCIPgetFeasUpperbound(
@@ -114,19 +112,33 @@ SCIP_RETCODE probdataCreate(
 int                      nStartConss
    );
 
+SCIP_RETCODE SCIPsetdualmultipliers(
+   SCIP* scip,
+   SCIP* relaxscip,
+   SCIP_VARDATA* vardata,
+   int* arrangedgoodconss,
+   int* feasol,
+   int nSlotConss,
+   int stepsize,
+   SCIP_SOL* relaxsolution,
+   SCIP_Real** dualmultipliers,
+   SCIP_Real* adjustmentoffice,
+   SCIP_Real* weights,
+   SCIP_Real* sumofduals,
+   SCIP_VAR** VARSinsidegoodconss,
+   FILE** dualfile
+);
 
-SCIP_RETCODE probdataFree(
-   SCIP*                 scip,               /**< SCIP data structure */
-   SCIP_PROBDATA**       probdata
-   );
+SCIP_RETCODE probdataFree(SCIP* scip, SCIP_PROBDATA** probdata);
 
 SCIP_Real SCIPconsGetMultiplier(SCIP* scip,SCIP_CONS** cons,SCIP_Real subgradient,SCIP_Real C, SCIP_Real stepsize,SCIP_Bool firstiteration, SCIP_Real dualval);
 
-SCIP_Real SCIPgetSubgradients(
-   SCIP* relaxscip,
-   SCIP_CONS* cons,
-   SCIP_Real* solvals
-);
+/******************************************************************************************************************/
+/* the next step would be to maximize over the Lagrangian dual Z(dual). This would give us the first iteration     */
+//* subgradient^{0}_{r} = sum{x[v]}-1, where x[v] is the solution value of the variables founds in the r-th conss  */
+/* the abover formula gives us the 0'th iteration of the subgradiant vector                                        */
+/*******************************************************************************************************************/
+int SCIPgetSubgradients(SCIP* scip, int r, int* feasol, int* listconsvarids, int* listnconsvars, int* increasingorder);
 
 SCIP_RETCODE SCIPclassifyGoodBad(SCIP* scip, SCIP_CONS** conss, int nconss, SCIP_ProbData** probdata);
 
